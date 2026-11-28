@@ -32,6 +32,8 @@ jobs:
           echo "MIQAAT_VERSION_NAME=1.194-friday-devotional-test" >> "$GITHUB_ENV"
           echo "MIQAAT_BUILD_TAG=friday-devotional-${GITHUB_SHA:0:12}" >> "$GITHUB_ENV"
       - name: Native tests and review captures
+        id: unit_tests
+        continue-on-error: true
         run: ./gradlew --no-daemon testGithubReleaseUnitTest
       - uses: actions/upload-artifact@v4
         if: always()
@@ -91,3 +93,8 @@ jobs:
             app/build/reports/
             app/build/test-results/
           if-no-files-found: error
+      - name: Preserve full-test failure after candidate upload
+        if: always() && steps.unit_tests.outcome == 'failure'
+        run: |
+          echo 'Full regression tests failed; signed artifact is for testing only.'
+          exit 1
