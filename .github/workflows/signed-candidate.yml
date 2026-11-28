@@ -1,7 +1,7 @@
 name: Signed candidate validation
 on:
   push:
-    branches: ['feat/friday-option2', 'recovery/jumuah-one-day-20261108', 'recovery/friday-gallery-option-a-20261117']
+    branches: ['feat/friday-option2', 'recovery/jumuah-one-day-20261108', 'recovery/friday-gallery-option-a-20261117', 'feat/friday-approved-devotional-20261125']
     paths: ['.github/workflows/signed-candidate.yml', 'app/**']
   workflow_dispatch:
 concurrency:
@@ -29,8 +29,8 @@ jobs:
           mkdir -p keystore
           printf '%s' "$KEYSTORE_BASE64" | base64 -d > keystore/miqaat.jks
           echo "MIQAAT_VERSION_CODE=$(date +%s)" >> "$GITHUB_ENV"
-          echo "MIQAAT_VERSION_NAME=1.193-friday-option2" >> "$GITHUB_ENV"
-          echo "MIQAAT_BUILD_TAG=audit-candidate-${GITHUB_SHA:0:12}" >> "$GITHUB_ENV"
+          echo "MIQAAT_VERSION_NAME=1.194-friday-devotional-test" >> "$GITHUB_ENV"
+          echo "MIQAAT_BUILD_TAG=friday-devotional-${GITHUB_SHA:0:12}" >> "$GITHUB_ENV"
       - name: Native tests and review captures
         run: ./gradlew --no-daemon testGithubReleaseUnitTest
       - uses: actions/upload-artifact@v4

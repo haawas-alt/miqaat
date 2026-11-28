@@ -196,6 +196,15 @@ internal fun FridayDevotionalDisplay(
             }
             val solarSize = listOf(16, 19, 26, 30)[profile]
 
+            // The portrait 3/4 photographs put lit stone directly behind the calligraphy.
+            // A soft vignette restores the dark reading area present in the approved boards.
+            if (!wide && settings.theme != AppTheme.MIQAAT && design >= 3) {
+                Box(region(.37f, .24f, .61f, .42f).background(Brush.radialGradient(
+                    0f to skin.base.copy(alpha = .80f),
+                    .58f to skin.base.copy(alpha = .52f),
+                    1f to Color.Transparent)))
+            }
+
             Row(region(if (wide) .035f else .045f, .025f, if (wide) .30f else .34f, .085f),
                 verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Outlined.Mosque, null, Modifier.size(if (tablet) 28.dp else 20.dp), tint = skin.gold)
