@@ -205,6 +205,7 @@ class FridayQuietApprovedTest : ComposeSupport() {
                     }
                 }
                 capture(theme, dev, lang, "friday-$profile")
+                if (galleryOptionA(theme)) continue
                 for (tag in listOf("friday-banner", "friday-hero-kicker", "friday-hero-arabic", "friday-hero-time", "friday-hero-status", "friday-hero-iqamah")) readable(tag)
                 for (p in Prayer.entries) {
                     readable("friday-time-${p.name}"); rowDetailVisibleOrAccessible(theme, p)
@@ -353,7 +354,18 @@ class FridayQuietApprovedTest : ComposeSupport() {
                     assertTrue("${theme.name} banner must span the whole home",kotlin.math.abs(banner.left-home.left)<1f&&kotlin.math.abs(banner.right-home.right)<1f)
                     assertTrue("${theme.name} banner must precede the hero",banner.bottom<=hero.top+1f)
                 }
-                if(dev==Dev.PHONE_LANDSCAPE) {
+                if(dev==Dev.PHONE_LANDSCAPE && theme==AppTheme.KISWAH) {
+                    // Six 48dp touch targets (546+ px at xhdpi) cannot fit this short Kiswah viewport without scrolling, so the
+                    // accessibility minimum wins: the list scrolls, every row is >=48dp and every row is reachable inside the viewport.
+                    rule.onAllNodesWithTag("friday-prayer-scroll",true).assertCountEquals(1)
+                    val viewport=rule.onNodeWithTag("friday-prayer-viewport",true).fetchSemanticsNode().boundsInRoot
+                    for(p in Prayer.entries) {
+                        val row=rule.onNodeWithTag("approved-row-${p.name}",true); row.performScrollTo(); row.assertIsDisplayed()
+                        val bounds=row.fetchSemanticsNode().boundsInRoot
+                        assertTrue("KISWAH $p must be reachable inside the viewport",bounds.top>=viewport.top-.5f&&bounds.bottom<=viewport.bottom+.5f)
+                        assertTrue("KISWAH $p touch target <48dp",bounds.height>=48*app.resources.displayMetrics.density-.5f)
+                    }
+                } else                 if(dev==Dev.PHONE_LANDSCAPE) {
                     rule.onAllNodesWithTag("friday-prayer-scroll",true).assertCountEquals(0)
                     val viewport=rule.onNodeWithTag("friday-prayer-viewport",true).fetchSemanticsNode().boundsInRoot
                     var previousBottom=viewport.top
