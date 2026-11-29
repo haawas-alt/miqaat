@@ -375,7 +375,7 @@ internal fun fridayApprovedVisualTheme(theme: AppTheme): AppTheme = when (theme)
                     fill = if (s.theme == AppTheme.MIQAAT || kiswahLandscapeCards) Color.Transparent else if(s.theme == AppTheme.KISWAH) Color(0xFF050707).copy(alpha=.9f) else null,
                     framed = s.theme != AppTheme.MIQAAT && !kiswahLandscapeCards, cornerRadius = if (s.theme == AppTheme.MIQAAT) 0.dp else if(s.theme==AppTheme.KISWAH)12.dp else 14.dp) {
                     BoxWithConstraints(Modifier.fillMaxSize().testTag("friday-prayer-viewport")) {
-                    val visualRowMinimum = if (s.theme == AppTheme.KISWAH) 39.dp else 48.dp
+                    val visualRowMinimum = 48.dp
                     val scrollPrayers = maxHeight < visualRowMinimum * listedPrayers(s).size
                     Column(Modifier.fillMaxSize().then(if(scrollPrayers)Modifier.verticalScroll(rememberScrollState()).testTag("friday-prayer-scroll") else Modifier),
                         verticalArrangement = if(kiswahLandscapeCards) Arrangement.spacedBy(5.dp) else Arrangement.Top) {
@@ -383,11 +383,10 @@ internal fun fridayApprovedVisualTheme(theme: AppTheme): AppTheme = when (theme)
                         val r = fridayRowInfo(p, state, s)
                         val selected = r.isNow || r.isNext && listedPrayers(s).none { galleryRowInfo(it, state, s).isNow }
                         Row(Modifier.fillMaxWidth().then(
-                            if (kiswahCompactPhoneRows) Modifier.height(40.dp)
-                            else if(scrollPrayers) Modifier.height(48.dp)
+                            if(scrollPrayers || kiswahCompactPhoneRows) Modifier.height(48.dp)
                             else Modifier.weight(1f)
                         )
-                            .heightIn(min = if (s.theme == AppTheme.KISWAH) 0.dp else 48.dp)
+                            .heightIn(min = 48.dp)
                             .then(if (selected) Modifier.clip(RoundedCornerShape(if(s.theme==AppTheme.PRAYER_GALLERY)12.dp else if(s.theme==AppTheme.KISWAH)8.dp else 4.dp)).background(Brush.horizontalGradient(
                                 if (s.theme == AppTheme.MIQAAT) listOf(Color(0xFFD5E3CE), Color(0xFFE7EDDC))
                                 else if(s.theme == AppTheme.KISWAH) listOf(Color(0xFF6B5125).copy(alpha=.72f),Color(0xFF2A2114).copy(alpha=.88f),Color(0xFF0B0A07).copy(alpha=.94f))
