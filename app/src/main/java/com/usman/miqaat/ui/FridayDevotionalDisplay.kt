@@ -267,9 +267,9 @@ internal fun FridayDevotionalDisplay(
                     0f to pal.base.copy(alpha = .10f), .36f to pal.base.copy(alpha = .30f),
                     .56f to pal.base.copy(alpha = .62f), 1f to pal.base.copy(alpha = .82f))
                 else Brush.verticalGradient(
-                    0f to pal.base.copy(alpha = .86f), .24f to pal.base.copy(alpha = .66f),
-                    .46f to pal.base.copy(alpha = .58f), .70f to pal.base.copy(alpha = .50f),
-                    1f to pal.base.copy(alpha = .90f))))
+                    0f to pal.base.copy(alpha = .78f), .24f to pal.base.copy(alpha = .58f),
+                    .46f to pal.base.copy(alpha = .50f), .70f to pal.base.copy(alpha = .40f),
+                    1f to pal.base.copy(alpha = .88f))))
             if (wide) Box(Modifier.matchParentSize().background(Brush.verticalGradient(
                 0f to pal.base.copy(alpha = .42f), .22f to Color.Transparent,
                 .62f to Color.Transparent, 1f to pal.base.copy(alpha = .74f))))
@@ -323,7 +323,7 @@ private fun DevotionalLayer(
         if (end - start >= 72.dp) DevotionalVolume(settings, pal, Modifier.offset(start, maxHeight * frame.audio.y).size(end - start, 48.dp))
     }
     FitText(rg(frame.clock).testTag("friday-devotional-clock"), frame.clockPx * k, pal.text, Cormorant,
-        weight = FontWeight.Normal, lineFactor = 1.05f, tracking = -.02f) { s ->
+        weight = FontWeight.Medium, lineFactor = 1.05f, tracking = -.02f) { s ->
         buildAnnotatedString {
             append(PrayerEngine.clock(state.now, settings.use24h))
             if (!settings.use24h) withStyle(SpanStyle(fontSize = (s * .40f).sp)) { append(" " + PrayerEngine.suffix(state.now, false)) }
@@ -336,7 +336,7 @@ private fun DevotionalLayer(
     val dateText = devotionalDate(ma, theme == AppTheme.CELESTIAL_MERIDIAN, wide || tablet, urdu, state.now.dayOfWeek.getDisplayName(java.time.format.TextStyle.FULL, Locale.ENGLISH), gregorian, hijri)
     FitText(rg(frame.date).testTag("friday-devotional-date"), frame.datePx * k, pal.text,
         if (urdu) Amiri else if (ma) Cormorant else Nunito, maxLines = if (wide || tablet || theme == AppTheme.CELESTIAL_MERIDIAN) 1 else 2,
-        weight = if (ma) FontWeight.SemiBold else FontWeight.Medium, lineFactor = 1.3f, tracking = if (ma || urdu) 0f else .06f) { _ ->
+        weight = if (ma) FontWeight.SemiBold else FontWeight.Bold, lineFactor = 1.3f, tracking = if (ma || urdu) 0f else .06f) { _ ->
         AnnotatedString(dateText)
     }
 
@@ -378,7 +378,7 @@ private fun DevotionalLayer(
     val diskSize: Dp = minOf(maxWidth * frame.prayer.w, maxHeight * frame.prayer.h)
     DevotionalPrayerDisk(state, settings, pal, frame.prayerPx * k,
         Modifier.offset(maxWidth * frame.prayer.x, maxHeight * (frame.prayer.y + frame.prayer.h) - diskSize)
-            .size(diskSize).testTag("friday-devotional-prayer-disk"), tablet)
+            .size(diskSize).testTag("friday-devotional-prayer-disk"), tablet, upper = !ma)
     if (ma) DevotionalMARows(state, settings, pal, frame.solarPx * k, rg(frame.solar).testTag("friday-devotional-prayer-rows"))
     else DevotionalSolar(state, settings, pal, frame.solarPx * k, rg(frame.solar).testTag("friday-devotional-solar"))
 }
@@ -485,11 +485,11 @@ private fun DevotionalAudioButton(
         }
     }.semantics { contentDescription = description }.testTag("friday-devotional-audio-settings"),
         contentAlignment = Alignment.Center) {
-        val fill = if (!on) DevotionalMuteRed else if (gold) pal.gold else pal.panel
+        val fill = if (!on) DevotionalMuteRed else pal.gold
         Box(Modifier.size(circle).clip(CircleShape).background(fill)
             .border(1.5.dp, if (on) pal.gold else DevotionalMuteRed, CircleShape), contentAlignment = Alignment.Center) {
             Icon(if (on) Icons.Outlined.VolumeUp else Icons.Outlined.VolumeOff, null,
-                tint = if (!on) Color.White else if (gold) pal.base else pal.gold, modifier = Modifier.size(circle * .58f))
+                tint = if (!on) Color.White else pal.base, modifier = Modifier.size(circle * .58f))
         }
     }
 }
@@ -604,7 +604,7 @@ private fun DevotionalMessage(modifier: Modifier, pal: DevotionalPalette, copy: 
         if (copy.kicker.isNotEmpty()) FitText(Modifier.fillMaxWidth().weight(.34f), px * .85f, pal.gold,
             if (urdu) Nastaliq else Nunito, weight = FontWeight.SemiBold, tracking = if (urdu) 0f else .03f) { _ -> AnnotatedString(copy.kicker) }
         if (copy.message.isNotEmpty()) FitText(Modifier.fillMaxWidth().weight(1f), px, pal.text,
-            if (urdu) Nastaliq else Cormorant, maxLines = 3, weight = FontWeight.Medium,
+            if (urdu) Nastaliq else Cormorant, maxLines = 3, weight = FontWeight.SemiBold,
             lineFactor = if (urdu) 1.65f else 1.25f) { _ -> AnnotatedString(copy.message) }
     }
 }
@@ -635,7 +635,7 @@ private fun DevotionalCta(modifier: Modifier, pal: DevotionalPalette, theme: App
 
 @Composable
 private fun DevotionalPrayerDisk(
-    state: PrayerState, settings: AppSettings, pal: DevotionalPalette, px: Float, modifier: Modifier, tablet: Boolean,
+    state: PrayerState, settings: AppSettings, pal: DevotionalPalette, px: Float, modifier: Modifier, tablet: Boolean, upper: Boolean = false,
 ) {
     val urdu = L10n.isUrdu(settings)
     val current = state.current ?: state.next
@@ -643,20 +643,20 @@ private fun DevotionalPrayerDisk(
     val next = state.next
     val showNext = next != current || state.current != null
     val family = if (urdu) Nastaliq else Nunito
-    BoxWithConstraints(modifier.clip(CircleShape).background(pal.base.copy(alpha = .90f))
-        .border(if (tablet) 3.dp else 2.dp, pal.gold, CircleShape), contentAlignment = Alignment.Center) {
+    BoxWithConstraints(modifier.clip(CircleShape).background(pal.base.copy(alpha = .84f))
+        .border(if (tablet) 4.dp else 3.dp, pal.gold, CircleShape), contentAlignment = Alignment.Center) {
         Box(Modifier.fillMaxSize().padding(if (tablet) 7.dp else 5.dp).border(1.dp, pal.gold.copy(alpha = .40f), CircleShape))
         Column(Modifier.fillMaxSize().padding(horizontal = maxWidth * .13f, vertical = maxHeight * .13f),
             verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-            FitText(Modifier.fillMaxWidth().weight(.22f), px * .75f, pal.text, family, lineFactor = if (urdu) 1.6f else 1.2f) { _ ->
-                AnnotatedString(prayerLabel(settings, current)) }
-            FitText(Modifier.fillMaxWidth().weight(.30f), px * 1.3f, pal.base, Cormorant, weight = FontWeight.SemiBold,
+            FitText(Modifier.fillMaxWidth().weight(.22f), px * .8f, pal.text, family, weight = FontWeight.Bold, lineFactor = if (urdu) 1.6f else 1.2f) { _ ->
+                AnnotatedString(prayerLabel(settings, current).let { if (upper && !urdu) it.uppercase(Locale.ENGLISH) else it }) }
+            FitText(Modifier.fillMaxWidth().weight(.30f), px * 1.3f, pal.base, Nunito, weight = FontWeight.Bold,
                 hug = pal.gold, lineFactor = 1.1f) { s -> timeAnnotated(currentTime, settings.use24h, s, .55f) }
             if (showNext) {
-                FitText(Modifier.fillMaxWidth().weight(.22f), px * .75f, pal.muted, family, lineFactor = if (urdu) 1.6f else 1.2f) { _ ->
-                    AnnotatedString(prayerLabel(settings, next)) }
+                FitText(Modifier.fillMaxWidth().weight(.22f), px * .8f, pal.text, family, weight = FontWeight.Bold, lineFactor = if (urdu) 1.6f else 1.2f) { _ ->
+                    AnnotatedString(prayerLabel(settings, next).let { if (upper && !urdu) it.uppercase(Locale.ENGLISH) else it }) }
                 FitText(Modifier.fillMaxWidth().weight(.26f).testTag("friday-devotional-next-time"), px * 1.15f, pal.text,
-                    Cormorant, weight = FontWeight.Medium, lineFactor = 1.1f) { s -> timeAnnotated(state.nextTime, settings.use24h, s, .55f) }
+                    Nunito, weight = FontWeight.Bold, lineFactor = 1.1f) { s -> timeAnnotated(state.nextTime, settings.use24h, s, .55f) }
             }
         }
     }
@@ -674,10 +674,10 @@ private fun DevotionalSolar(state: PrayerState, settings: AppSettings, pal: Devo
             Prayer.MAGHRIB to (if (urdu) "غروبِ آفتاب" else "Sunset"))
         for ((prayer, label) in items) {
             Column(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-                FitText(Modifier.fillMaxWidth().weight(.42f), px * .72f, pal.goldLight, if (urdu) Nastaliq else Nunito,
+                FitText(Modifier.fillMaxWidth().weight(.42f), px * .72f, pal.goldLight, if (urdu) Nastaliq else Nunito, weight = FontWeight.Bold,
                     lineFactor = if (urdu) 1.6f else 1.2f, tracking = if (urdu) 0f else .06f) { _ ->
                     AnnotatedString(if (urdu) label else label.uppercase(Locale.ENGLISH)) }
-                FitText(Modifier.fillMaxWidth().weight(.58f), px * 1.1f, pal.text, Cormorant, weight = FontWeight.SemiBold) { s ->
+                FitText(Modifier.fillMaxWidth().weight(.58f), px * 1.1f, pal.text, Nunito, weight = FontWeight.Bold) { s ->
                     timeAnnotated(state.today[prayer], settings.use24h, s, .6f) }
             }
         }
@@ -687,7 +687,7 @@ private fun DevotionalSolar(state: PrayerState, settings: AppSettings, pal: Devo
 /** MA: three compact prayer rows (Fajr, Dhuhr or Jumu'ah, Asr), without a boxed card. */
 @Composable
 private fun DevotionalMARows(state: PrayerState, settings: AppSettings, pal: DevotionalPalette, px: Float, modifier: Modifier) {
-    Column(modifier.clip(RoundedCornerShape(12.dp)).background(Color.Black.copy(alpha = .34f)).padding(horizontal = 8.dp), verticalArrangement = Arrangement.SpaceEvenly) {
+    Column(modifier.clip(RoundedCornerShape(12.dp)).background(Color.Black.copy(alpha = .24f)).padding(horizontal = 8.dp), verticalArrangement = Arrangement.SpaceEvenly) {
         for (prayer in listOf(Prayer.FAJR, Prayer.DHUHR, Prayer.ASR)) {
             Row(Modifier.fillMaxWidth().weight(1f), verticalAlignment = Alignment.CenterVertically) {
                 Icon(when (prayer) { Prayer.FAJR -> Icons.Outlined.WbTwilight; Prayer.DHUHR -> Icons.Outlined.WbSunny; else -> Icons.Outlined.WbCloudy },
@@ -695,7 +695,7 @@ private fun DevotionalMARows(state: PrayerState, settings: AppSettings, pal: Dev
                 Spacer(Modifier.width((px * .45f).dp))
                 FitText(Modifier.weight(.50f).fillMaxHeight(), px, pal.text, Nunito, align = TextAlign.Start,
                     lineFactor = if (L10n.isUrdu(settings)) 1.6f else 1.2f) { _ -> AnnotatedString(prayerLabel(settings, prayer)) }
-                FitText(Modifier.weight(.50f).fillMaxHeight(), px * 1.05f, pal.text, Cormorant, weight = FontWeight.SemiBold,
+                FitText(Modifier.weight(.50f).fillMaxHeight(), px * 1.05f, pal.text, Nunito, weight = FontWeight.Bold,
                     align = TextAlign.End) { s -> timeAnnotated(state.today[prayer], settings.use24h, s, .7f) }
             }
         }
