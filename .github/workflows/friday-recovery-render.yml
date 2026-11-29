@@ -1,0 +1,42 @@
+name: Friday recovery renders
+# Renders all 48 approved Friday devotional views (plus Urdu / 24-hour / 115% / state / weekday / Gallery variants) on the JVM
+# and publishes the PNGs to the orphan branch ci-friday-render for side-by-side review.
+on:
+  push:
+    branches: ['fix/friday-devotional-recovery-20261129']
+    paths: ['.github/workflows/friday-recovery-render.yml', 'app/**']
+  workflow_dispatch:
+concurrency:
+  group: friday-recovery-render-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Render
+        id: r
+        continue-on-error: true
+        run: ./gradlew --no-daemon testGithubReleaseUnitTest --tests '*FridayDevotionalRenderTest'
+      - name: Publish renders
+        if: always()
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/pub"; rm -rf "$OUT"; mkdir -p "$OUT/xml"
+          cp -r app/build/friday-devotional-review "$OUT/png" 2>/dev/null || mkdir -p "$OUT/png"
+          find app/build/test-results -name '*Render*.xml' -exec cp {} "$OUT/xml/" \; 2>/dev/null || true
+          echo "${GITHUB_SHA}" > "$OUT/SHA"
+          cd "$OUT"
+          git init -q; git checkout -q -b ci-friday-render
+          git config user.name github-actions; git config user.email actions@users.noreply.github.com
+          git add -A; git commit -q -m "Friday renders for ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ci-friday-render
+      - name: Fail if render tests failed
+        if: steps.r.outcome == 'failure'
+        run: exit 1
