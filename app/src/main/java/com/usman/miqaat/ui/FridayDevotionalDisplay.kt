@@ -178,7 +178,7 @@ internal fun FridayRotatingHome(state: PrayerState, settings: AppSettings, actio
 private data class Rg(val x: Float, val y: Float, val w: Float, val h: Float)
 
 /** Reference geometry (logical px at the reference viewport; regions are fractions of the safe content rectangle). */
-private class Frame(
+private data class Frame(
     val refW: Float, val refH: Float,
     val brand: Rg, val brandPx: Float, val audio: Rg,
     val clock: Rg, val clockPx: Float,
@@ -194,7 +194,7 @@ private class Frame(
 private val FramePhonePortrait = Frame(390f, 844f,
     brand = Rg(.045f, .030f, .33f, .045f), brandPx = 20.7f, audio = Rg(.035f, .085f, .13f, .060f),
     clock = Rg(.42f, .036f, .54f, .090f), clockPx = 56.0f,
-    date = Rg(.26f, .128f, .70f, .050f), datePx = 17.4f,
+    date = Rg(.26f, .128f, .70f, .050f), datePx = 20.0f,
     status = Rg(.40f, .184f, .56f, .040f), statusPx = 16.8f,
     arabic = Rg(.08f, .290f, .84f, .180f), arabicPx = 72.8f,
     heading = Rg(.07f, .476f, .86f, 0.083f), headingPx = 30.8f,
@@ -205,7 +205,7 @@ private val FramePhonePortrait = Frame(390f, 844f,
 private val FramePhoneLandscape = Frame(844f, 390f,
     brand = Rg(.035f, .050f, .19f, .080f), brandPx = 20.7f, audio = Rg(.235f, .040f, .07f, .130f),
     clock = Rg(.55f, .030f, .41f, .160f), clockPx = 67.2f,
-    date = Rg(.50f, .190f, .46f, .075f), datePx = 18.8f,
+    date = Rg(.50f, .190f, .46f, .075f), datePx = 21.6f,
     status = Rg(.60f, .275f, .36f, .085f), statusPx = 18.2f,
     arabic = Rg(.50f, .365f, .46f, .205f), arabicPx = 72.8f,
     heading = Rg(.50f, .572f, .46f, 0.122f), headingPx = 30.8f,
@@ -216,7 +216,7 @@ private val FramePhoneLandscape = Frame(844f, 390f,
 private val FrameTabletPortrait = Frame(800f, 1200f,
     brand = Rg(.04f, .035f, .30f, .055f), brandPx = 28.7f, audio = Rg(.04f, .100f, .12f, .060f),
     clock = Rg(.38f, .032f, .58f, .105f), clockPx = 95.2f,
-    date = Rg(.30f, .138f, .66f, .050f), datePx = 30.4f,
+    date = Rg(.30f, .138f, .66f, .050f), datePx = 35.0f,
     status = Rg(.46f, .195f, .50f, .045f), statusPx = 28.0f,
     arabic = Rg(.09f, .300f, .82f, .190f), arabicPx = 126.0f,
     heading = Rg(.08f, .500f, .84f, 0.085f), headingPx = 53.2f,
@@ -227,7 +227,7 @@ private val FrameTabletPortrait = Frame(800f, 1200f,
 private val FrameTabletLandscape = Frame(1280f, 800f,
     brand = Rg(.035f, .040f, .19f, .070f), brandPx = 34.5f, audio = Rg(.240f, .045f, .07f, .090f),
     clock = Rg(.55f, .030f, .41f, .150f), clockPx = 126.0f,
-    date = Rg(.50f, .185f, .46f, .055f), datePx = 34.8f,
+    date = Rg(.50f, .185f, .46f, .055f), datePx = 40.0f,
     status = Rg(.60f, .250f, .36f, .075f), statusPx = 32.2f,
     arabic = Rg(.49f, .330f, .47f, .240f), arabicPx = 137.2f,
     heading = Rg(.49f, .575f, .47f, 0.11f), headingPx = 56.0f,
@@ -286,8 +286,18 @@ internal fun FridayDevotionalDisplay(
 @Composable
 private fun DevotionalLayer(
     state: PrayerState, settings: AppSettings, design: Int, theme: AppTheme, pal: DevotionalPalette, urdu: Boolean,
-    copy0: DevotionalCopy, status: FridayStatus?, cta: Pair<String, String>, frame: Frame, wide: Boolean, tablet: Boolean,
+    copy0: DevotionalCopy, status: FridayStatus?, cta: Pair<String, String>, frame0: Frame, wide: Boolean, tablet: Boolean,
 ) = BoxWithConstraints(Modifier.fillMaxSize()) {
+    val ma0 = theme == AppTheme.MIQAAT
+    val frame = when {
+        // Kiswah and Celestial tablet-landscape boards centre the hero column; Miqaat keeps its right-hand column.
+        wide && tablet && !ma0 -> frame0.copy(clock = frame0.clock.copy(x = .30f, w = .52f), date = frame0.date.copy(x = .30f, w = .52f),
+            status = frame0.status.copy(x = .30f, w = .52f), arabic = frame0.arabic.copy(x = .30f, w = .52f),
+            heading = frame0.heading.copy(x = .30f, w = .52f), message = frame0.message.copy(x = .28f, w = .56f))
+        design == 3 && theme == AppTheme.KISWAH && !wide -> frame0.copy(arabic = frame0.arabic.copy(y = frame0.arabic.y - .03f, h = frame0.arabic.h * 1.32f),
+            heading = frame0.heading.copy(y = frame0.heading.y + .06f))
+        else -> frame0
+    }
     val k = minOf(maxWidth.value / frame.refW, maxHeight.value / frame.refH)
     fun rg(r: Rg): Modifier = Modifier.offset(maxWidth * r.x, maxHeight * r.y).size(maxWidth * r.w, maxHeight * r.h)
     val ma = theme == AppTheme.MIQAAT
@@ -295,8 +305,13 @@ private fun DevotionalLayer(
     val d3 = design == 3
     val d4 = design == 4
     // MA design 1 carries a short blessing panel on the landscape and tablet boards only.
-    val copy = if (ma && design == 1 && (wide || tablet) && copy0.message.isEmpty())
-        copy0.copy(message = if (urdu) "آپ اور آپ کے پیاروں کو جمعہ مبارک۔" else "Blessed Friday to you and your loved ones.") else copy0
+    val kaTabletMessage = if (theme == AppTheme.KISWAH && tablet) when (design) {
+        1 -> if (urdu) "اللہ ہماری عبادت قبول فرمائے، ہمارے گناہ معاف فرمائے اور ہمارے جمعہ کو بابرکت بنائے۔" else "May Allah accept our worship, forgive our sins, and bless our Friday."
+        2 -> if (urdu) "جمعہ کی سنت، آنے والے ہفتے کے لیے نور کا ذریعہ۔" else "A Sunnah for Friday, bringing light for the week ahead."
+        else -> null } else null
+    val copy1 = if (kaTabletMessage != null) copy0.copy(message = kaTabletMessage) else copy0
+    val copy = if (ma && design == 1 && (wide || tablet) && copy1.message.isEmpty())
+        copy1.copy(message = if (urdu) "آپ اور آپ کے پیاروں کو جمعہ مبارک۔" else "Blessed Friday to you and your loved ones.") else copy1
 
     // --- Header ---------------------------------------------------------------------------------------------------
     if (ma) DevotionalBrand(rg(frame.brand).testTag("friday-devotional-brand"), pal, frame.brandPx * k,
