@@ -243,7 +243,7 @@ internal fun FridayDevotionalDisplay(
     val theme = settings.theme
     val pal = devotionalPalette(theme)
     val urdu = L10n.isUrdu(settings)
-    val copy = devotionalCopy(theme, design, urdu)
+    val baseCopy = devotionalCopy(theme, design, urdu)
     val status = fridayStatus(settings, state)
     val cta = devotionalCta(fridayCtaState(settings, state), urdu)
     // Physical positions are identical in English and Urdu; text inside each region keeps its own direction.
@@ -265,7 +265,7 @@ internal fun FridayDevotionalDisplay(
             // A dark reading field like the approved boards; always 0.25-0.80 behind live text so contrast stays above 4.5:1.
             Box(Modifier.matchParentSize().background(
                 if (wide) Brush.horizontalGradient(
-                    0f to pal.base.copy(alpha = .05f), .36f to pal.base.copy(alpha = .14f),
+                    0f to pal.base.copy(alpha = .10f), .36f to pal.base.copy(alpha = .30f),
                     .56f to pal.base.copy(alpha = .62f), 1f to pal.base.copy(alpha = .82f))
                 else Brush.verticalGradient(
                     0f to pal.base.copy(alpha = .86f), .24f to pal.base.copy(alpha = .62f),
@@ -273,11 +273,11 @@ internal fun FridayDevotionalDisplay(
                     1f to pal.base.copy(alpha = .90f))))
             if (wide) Box(Modifier.matchParentSize().background(Brush.verticalGradient(
                 0f to pal.base.copy(alpha = .42f), .22f to Color.Transparent,
-                .72f to Color.Transparent, 1f to pal.base.copy(alpha = .60f))))
+                .62f to Color.Transparent, 1f to pal.base.copy(alpha = .74f))))
             Box(Modifier.fillMaxSize()
                 .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onDismiss)
                 .safeDrawingPadding()) {
-                DevotionalLayer(state, settings, design, theme, pal, urdu, copy, status, cta, frame, wide, tablet)
+                DevotionalLayer(state, settings, design, theme, pal, urdu, baseCopy, status, cta, frame, wide, tablet)
             }
         }
     }
@@ -286,7 +286,7 @@ internal fun FridayDevotionalDisplay(
 @Composable
 private fun DevotionalLayer(
     state: PrayerState, settings: AppSettings, design: Int, theme: AppTheme, pal: DevotionalPalette, urdu: Boolean,
-    copy: DevotionalCopy, status: FridayStatus?, cta: Pair<String, String>, frame: Frame, wide: Boolean, tablet: Boolean,
+    copy0: DevotionalCopy, status: FridayStatus?, cta: Pair<String, String>, frame: Frame, wide: Boolean, tablet: Boolean,
 ) = BoxWithConstraints(Modifier.fillMaxSize()) {
     val k = minOf(maxWidth.value / frame.refW, maxHeight.value / frame.refH)
     fun rg(r: Rg): Modifier = Modifier.offset(maxWidth * r.x, maxHeight * r.y).size(maxWidth * r.w, maxHeight * r.h)
@@ -294,6 +294,9 @@ private fun DevotionalLayer(
     val ka = theme == AppTheme.KISWAH
     val d3 = design == 3
     val d4 = design == 4
+    // MA design 1 carries a short blessing panel on the landscape and tablet boards only.
+    val copy = if (ma && design == 1 && (wide || tablet) && copy0.message.isEmpty())
+        copy0.copy(message = if (urdu) "آپ اور آپ کے پیاروں کو جمعہ مبارک۔" else "Blessed Friday to you and your loved ones.") else copy0
 
     // --- Header ---------------------------------------------------------------------------------------------------
     if (ma) DevotionalBrand(rg(frame.brand).testTag("friday-devotional-brand"), pal, frame.brandPx * k,
@@ -671,7 +674,7 @@ private fun DevotionalSolar(state: PrayerState, settings: AppSettings, pal: Devo
 /** MA: three compact prayer rows (Fajr, Dhuhr or Jumu'ah, Asr), without a boxed card. */
 @Composable
 private fun DevotionalMARows(state: PrayerState, settings: AppSettings, pal: DevotionalPalette, px: Float, modifier: Modifier) {
-    Column(modifier, verticalArrangement = Arrangement.SpaceEvenly) {
+    Column(modifier.clip(RoundedCornerShape(12.dp)).background(Color.Black.copy(alpha = .34f)).padding(horizontal = 8.dp), verticalArrangement = Arrangement.SpaceEvenly) {
         for (prayer in listOf(Prayer.FAJR, Prayer.DHUHR, Prayer.ASR)) {
             Row(Modifier.fillMaxWidth().weight(1f), verticalAlignment = Alignment.CenterVertically) {
                 Icon(when (prayer) { Prayer.FAJR -> Icons.Outlined.WbTwilight; Prayer.DHUHR -> Icons.Outlined.WbSunny; else -> Icons.Outlined.WbCloudy },
