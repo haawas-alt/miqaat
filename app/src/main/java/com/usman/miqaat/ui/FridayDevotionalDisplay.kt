@@ -267,8 +267,8 @@ internal fun FridayDevotionalDisplay(
                     0f to pal.base.copy(alpha = .10f), .36f to pal.base.copy(alpha = .30f),
                     .56f to pal.base.copy(alpha = .62f), 1f to pal.base.copy(alpha = .82f))
                 else Brush.verticalGradient(
-                    0f to pal.base.copy(alpha = .86f), .24f to pal.base.copy(alpha = .62f),
-                    .46f to pal.base.copy(alpha = .46f), .70f to pal.base.copy(alpha = .40f),
+                    0f to pal.base.copy(alpha = .86f), .24f to pal.base.copy(alpha = .66f),
+                    .46f to pal.base.copy(alpha = .58f), .70f to pal.base.copy(alpha = .50f),
                     1f to pal.base.copy(alpha = .90f))))
             if (wide) Box(Modifier.matchParentSize().background(Brush.verticalGradient(
                 0f to pal.base.copy(alpha = .42f), .22f to Color.Transparent,
@@ -333,7 +333,7 @@ private fun DevotionalLayer(
     val hijri = if (settings.showHijri) PrayerEngine.hijri(state.now.toLocalDate(), settings.hijriOffsetDays).let { L10n.hijri(settings, it) } else null
     val gregorian = if (urdu) L10n.fridayDate(state.now.toLocalDate())
         else state.now.format(java.time.format.DateTimeFormatter.ofPattern(if (ma) "EEE, d MMM yyyy" else if (theme == AppTheme.CELESTIAL_MERIDIAN) "EEE, MMM d" else "EEEE, d MMM", Locale.ENGLISH))
-    val dateText = devotionalDate(ma, theme == AppTheme.CELESTIAL_MERIDIAN, wide, urdu, state.now.dayOfWeek.getDisplayName(java.time.format.TextStyle.FULL, Locale.ENGLISH), gregorian, hijri)
+    val dateText = devotionalDate(ma, theme == AppTheme.CELESTIAL_MERIDIAN, wide || tablet, urdu, state.now.dayOfWeek.getDisplayName(java.time.format.TextStyle.FULL, Locale.ENGLISH), gregorian, hijri)
     FitText(rg(frame.date).testTag("friday-devotional-date"), frame.datePx * k, pal.text,
         if (urdu) Amiri else if (ma) Cormorant else Nunito, maxLines = if (wide || tablet || theme == AppTheme.CELESTIAL_MERIDIAN) 1 else 2,
         weight = if (ma) FontWeight.SemiBold else FontWeight.Medium, lineFactor = 1.3f, tracking = if (ma || urdu) 0f else .06f) { _ ->
@@ -564,8 +564,8 @@ private fun DevotionalMuhammad(modifier: Modifier, pal: DevotionalPalette, medal
             }
         } else {
             Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
-                FitText(Modifier.fillMaxHeight().weight(.40f), px * .55f, pal.goldLight, DevotionalThuluth, weight = FontWeight.Bold, maxLines = 2, lineFactor = 1.6f) { _ -> AnnotatedString(copy.arabicSub) }
-                FitText(Modifier.fillMaxHeight().weight(.60f), px * 1.7f, pal.gold, DevotionalThuluth, weight = FontWeight.Bold, lineFactor = 1.3f) { _ -> AnnotatedString(copy.arabic) }
+                FitText(Modifier.fillMaxHeight().weight(.36f), px * .6f, pal.goldLight, DevotionalThuluth, weight = FontWeight.Bold, maxLines = 2, lineFactor = 1.6f) { _ -> AnnotatedString(copy.arabicSub) }
+                FitText(Modifier.fillMaxHeight().weight(.64f), px * 2.5f, pal.gold, DevotionalThuluth, weight = FontWeight.Bold, lineFactor = 1.3f) { _ -> AnnotatedString(copy.arabic) }
             }
         }
     }
