@@ -8,6 +8,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.setProgress
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -185,48 +192,48 @@ private class Frame(
 )
 
 private val FramePhonePortrait = Frame(390f, 844f,
-    brand = Rg(.045f, .030f, .33f, .045f), brandPx = 18f, audio = Rg(.035f, .085f, .13f, .060f),
-    clock = Rg(.34f, .036f, .62f, .090f), clockPx = 40f,
-    date = Rg(.26f, .128f, .70f, .050f), datePx = 12f,
-    status = Rg(.40f, .184f, .56f, .040f), statusPx = 12f,
-    arabic = Rg(.08f, .290f, .84f, .180f), arabicPx = 52f,
-    heading = Rg(.07f, .476f, .86f, .068f), headingPx = 22f,
-    message = Rg(.09f, .560f, .82f, .115f), messagePx = 16f,
-    prayer = Rg(.035f, .735f, .48f, .220f), prayerPx = 18f,
-    solar = Rg(.55f, .760f, .41f, .150f), solarPx = 14f)
+    brand = Rg(.045f, .030f, .33f, .045f), brandPx = 20.7f, audio = Rg(.035f, .085f, .13f, .060f),
+    clock = Rg(.34f, .036f, .62f, .090f), clockPx = 56.0f,
+    date = Rg(.26f, .128f, .70f, .050f), datePx = 17.4f,
+    status = Rg(.40f, .184f, .56f, .040f), statusPx = 16.8f,
+    arabic = Rg(.08f, .290f, .84f, .180f), arabicPx = 72.8f,
+    heading = Rg(.07f, .476f, .86f, 0.083f), headingPx = 30.8f,
+    message = Rg(.09f, .560f, .82f, .115f), messagePx = 22.4f,
+    prayer = Rg(.035f, .735f, .48f, .220f), prayerPx = 24.3f,
+    solar = Rg(.55f, .760f, .41f, .150f), solarPx = 19.6f)
 
 private val FramePhoneLandscape = Frame(844f, 390f,
-    brand = Rg(.035f, .050f, .19f, .080f), brandPx = 18f, audio = Rg(.235f, .040f, .07f, .130f),
-    clock = Rg(.55f, .030f, .41f, .160f), clockPx = 48f,
-    date = Rg(.50f, .190f, .46f, .075f), datePx = 13f,
-    status = Rg(.60f, .275f, .36f, .085f), statusPx = 13f,
-    arabic = Rg(.50f, .365f, .46f, .205f), arabicPx = 52f,
-    heading = Rg(.50f, .572f, .46f, .100f), headingPx = 22f,
-    message = Rg(.50f, .690f, .46f, .170f), messagePx = 16f,
-    prayer = Rg(.035f, .570f, .22f, .380f), prayerPx = 19f,
-    solar = Rg(.27f, .660f, .19f, .270f), solarPx = 14f)
+    brand = Rg(.035f, .050f, .19f, .080f), brandPx = 20.7f, audio = Rg(.235f, .040f, .07f, .130f),
+    clock = Rg(.55f, .030f, .41f, .160f), clockPx = 67.2f,
+    date = Rg(.50f, .190f, .46f, .075f), datePx = 18.8f,
+    status = Rg(.60f, .275f, .36f, .085f), statusPx = 18.2f,
+    arabic = Rg(.50f, .365f, .46f, .205f), arabicPx = 72.8f,
+    heading = Rg(.50f, .572f, .46f, 0.122f), headingPx = 30.8f,
+    message = Rg(.50f, .690f, .46f, .170f), messagePx = 22.4f,
+    prayer = Rg(.035f, .570f, .22f, .380f), prayerPx = 25.7f,
+    solar = Rg(.27f, .660f, .19f, .270f), solarPx = 19.6f)
 
 private val FrameTabletPortrait = Frame(800f, 1200f,
-    brand = Rg(.04f, .035f, .30f, .055f), brandPx = 25f, audio = Rg(.04f, .100f, .12f, .060f),
-    clock = Rg(.38f, .032f, .58f, .105f), clockPx = 68f,
-    date = Rg(.30f, .138f, .66f, .050f), datePx = 21f,
-    status = Rg(.46f, .195f, .50f, .045f), statusPx = 20f,
-    arabic = Rg(.09f, .300f, .82f, .190f), arabicPx = 90f,
-    heading = Rg(.08f, .500f, .84f, .070f), headingPx = 38f,
-    message = Rg(.09f, .585f, .82f, .115f), messagePx = 26f,
-    prayer = Rg(.04f, .735f, .46f, .220f), prayerPx = 32f,
-    solar = Rg(.55f, .760f, .40f, .150f), solarPx = 22f)
+    brand = Rg(.04f, .035f, .30f, .055f), brandPx = 28.7f, audio = Rg(.04f, .100f, .12f, .060f),
+    clock = Rg(.38f, .032f, .58f, .105f), clockPx = 95.2f,
+    date = Rg(.30f, .138f, .66f, .050f), datePx = 30.4f,
+    status = Rg(.46f, .195f, .50f, .045f), statusPx = 28.0f,
+    arabic = Rg(.09f, .300f, .82f, .190f), arabicPx = 126.0f,
+    heading = Rg(.08f, .500f, .84f, 0.085f), headingPx = 53.2f,
+    message = Rg(.09f, .585f, .82f, .115f), messagePx = 36.4f,
+    prayer = Rg(.04f, .735f, .46f, .220f), prayerPx = 43.2f,
+    solar = Rg(.55f, .760f, .40f, .150f), solarPx = 30.8f)
 
 private val FrameTabletLandscape = Frame(1280f, 800f,
-    brand = Rg(.035f, .040f, .19f, .070f), brandPx = 30f, audio = Rg(.240f, .045f, .07f, .090f),
-    clock = Rg(.55f, .030f, .41f, .150f), clockPx = 90f,
-    date = Rg(.50f, .185f, .46f, .055f), datePx = 24f,
-    status = Rg(.60f, .250f, .36f, .075f), statusPx = 23f,
-    arabic = Rg(.49f, .330f, .47f, .240f), arabicPx = 98f,
-    heading = Rg(.49f, .575f, .47f, .090f), headingPx = 40f,
-    message = Rg(.49f, .680f, .47f, .170f), messagePx = 28f,
-    prayer = Rg(.035f, .570f, .23f, .380f), prayerPx = 36f,
-    solar = Rg(.28f, .650f, .19f, .260f), solarPx = 23f)
+    brand = Rg(.035f, .040f, .19f, .070f), brandPx = 34.5f, audio = Rg(.240f, .045f, .07f, .090f),
+    clock = Rg(.55f, .030f, .41f, .150f), clockPx = 126.0f,
+    date = Rg(.50f, .185f, .46f, .055f), datePx = 34.8f,
+    status = Rg(.60f, .250f, .36f, .075f), statusPx = 32.2f,
+    arabic = Rg(.49f, .330f, .47f, .240f), arabicPx = 137.2f,
+    heading = Rg(.49f, .575f, .47f, 0.11f), headingPx = 56.0f,
+    message = Rg(.49f, .680f, .47f, .170f), messagePx = 39.2f,
+    prayer = Rg(.035f, .570f, .23f, .380f), prayerPx = 48.6f,
+    solar = Rg(.28f, .650f, .19f, .260f), solarPx = 32.2f)
 
 /** The single live-text composition: only artwork, wording, palette and a few geometry tweaks change across the 12 designs. */
 @Composable
@@ -261,9 +268,9 @@ internal fun FridayDevotionalDisplay(
                     0f to pal.base.copy(alpha = .05f), .36f to pal.base.copy(alpha = .14f),
                     .56f to pal.base.copy(alpha = .62f), 1f to pal.base.copy(alpha = .82f))
                 else Brush.verticalGradient(
-                    0f to pal.base.copy(alpha = .80f), .30f to pal.base.copy(alpha = .60f),
-                    .50f to pal.base.copy(alpha = .32f), .68f to pal.base.copy(alpha = .26f),
-                    1f to pal.base.copy(alpha = .84f))))
+                    0f to pal.base.copy(alpha = .86f), .24f to pal.base.copy(alpha = .62f),
+                    .46f to pal.base.copy(alpha = .46f), .70f to pal.base.copy(alpha = .40f),
+                    1f to pal.base.copy(alpha = .90f))))
             if (wide) Box(Modifier.matchParentSize().background(Brush.verticalGradient(
                 0f to pal.base.copy(alpha = .42f), .22f to Color.Transparent,
                 .72f to Color.Transparent, 1f to pal.base.copy(alpha = .60f))))
@@ -294,6 +301,11 @@ private fun DevotionalLayer(
     DevotionalAudioButton(state, settings, pal, ma,
         Modifier.offset(maxWidth * frame.audio.x, maxHeight * frame.audio.y), maxOf(40.dp, 40.dp * k))
 
+    if (!ma) {
+        val start = maxWidth * frame.audio.x + 56.dp
+        val end = if (wide) maxWidth * frame.clock.x - 8.dp else maxWidth * .50f
+        if (end - start >= 72.dp) DevotionalVolume(settings, pal, Modifier.offset(start, maxHeight * frame.audio.y).size(end - start, 48.dp))
+    }
     FitText(rg(frame.clock).testTag("friday-devotional-clock"), frame.clockPx * k, pal.text, Cormorant,
         weight = FontWeight.Normal, lineFactor = 1.05f, tracking = -.02f) { s ->
         buildAnnotatedString {
@@ -304,10 +316,10 @@ private fun DevotionalLayer(
 
     val hijri = if (settings.showHijri) PrayerEngine.hijri(state.now.toLocalDate(), settings.hijriOffsetDays).let { L10n.hijri(settings, it) } else null
     val gregorian = if (urdu) L10n.fridayDate(state.now.toLocalDate())
-        else state.now.format(java.time.format.DateTimeFormatter.ofPattern(if (ma) "EEE, d MMM yyyy" else "EEEE, d MMM", Locale.ENGLISH))
-    val dateText = devotionalDate(ma, wide, urdu, state.now.dayOfWeek.getDisplayName(java.time.format.TextStyle.FULL, Locale.ENGLISH), gregorian, hijri)
+        else state.now.format(java.time.format.DateTimeFormatter.ofPattern(if (ma) "EEE, d MMM yyyy" else if (theme == AppTheme.CELESTIAL_MERIDIAN) "EEE, MMM d" else "EEEE, d MMM", Locale.ENGLISH))
+    val dateText = devotionalDate(ma, theme == AppTheme.CELESTIAL_MERIDIAN, wide, urdu, state.now.dayOfWeek.getDisplayName(java.time.format.TextStyle.FULL, Locale.ENGLISH), gregorian, hijri)
     FitText(rg(frame.date).testTag("friday-devotional-date"), frame.datePx * k, pal.muted,
-        if (urdu) Amiri else if (ma) Cormorant else Nunito, maxLines = if (wide || tablet) 1 else 2,
+        if (urdu) Amiri else if (ma) Cormorant else Nunito, maxLines = if (wide || tablet || theme == AppTheme.CELESTIAL_MERIDIAN) 1 else 2,
         weight = if (ma) FontWeight.Medium else FontWeight.Normal, lineFactor = 1.3f, tracking = if (ma || urdu) 0f else .06f) { _ ->
         AnnotatedString(dateText)
     }
@@ -322,8 +334,8 @@ private fun DevotionalLayer(
     val arabicR = frame.arabic
     Box(rg(arabicR).testTag("friday-devotional-hero")) { }
     if (d3) DevotionalMuhammad(rg(arabicR).testTag("friday-devotional-arabic"), pal, ka, frame.arabicPx * k, copy)
-    else FitText(rg(arabicR).testTag("friday-devotional-arabic"), frame.arabicPx * k, pal.gold, Amiri, maxLines = 1,
-        lineFactor = 1.45f) { _ -> AnnotatedString(copy.arabic) }
+    else FitText(rg(arabicR).testTag("friday-devotional-arabic"), frame.arabicPx * k * (if (d4 && copy.arabic.contains('\n')) .78f else 1f), pal.gold, DevotionalThuluth,
+        maxLines = if (d4) 2 else 1, lineFactor = 1.35f) { _ -> AnnotatedString(copy.arabic) }
 
     val caps = !urdu && when (theme) { AppTheme.MIQAAT -> design <= 2; AppTheme.KISWAH -> true; else -> design <= 3 }
     val hasMsg = copy.message.isNotEmpty() || copy.kicker.isNotEmpty()
@@ -355,7 +367,7 @@ private fun DevotionalLayer(
     else DevotionalSolar(state, settings, pal, frame.solarPx * k, rg(frame.solar).testTag("friday-devotional-solar"))
 }
 
-private fun devotionalDate(ma: Boolean, wide: Boolean, urdu: Boolean, weekday: String, gregorian: String, hijri: String?): String {
+private fun devotionalDate(ma: Boolean, ca: Boolean, wide: Boolean, urdu: Boolean, weekday: String, gregorian: String, hijri: String?): String {
     if (urdu) return listOfNotNull(gregorian, hijri).joinToString(if (wide) "  ·  " else "\n")
     if (ma) {
         // "Friday, 19 Jumādā al-Ūlā 1448" over "Fri, 30 Oct 2026"
@@ -363,9 +375,9 @@ private fun devotionalDate(ma: Boolean, wide: Boolean, urdu: Boolean, weekday: S
         val second = if (hijri != null) gregorian else null
         return listOfNotNull(first, second).joinToString(if (wide) "  |  " else "\n")
     }
-    // KA/CA: "FRIDAY, 30 OCT  |  19 JUMĀDĀ AL-ŪLĀ 1448"
+    // KA: "FRIDAY, 30 OCT" over "19 JUMĀDĀ AL-ŪLĀ 1448"; CA: "FRI, OCT 30  |  19 JUMĀDĀ AL-ŪLĀ 1448" on one line
     val first = gregorian.uppercase(Locale.ENGLISH)
-    return listOfNotNull(first, hijri?.uppercase(Locale.ENGLISH)).joinToString(if (wide) "  |  " else "\n")
+    return listOfNotNull(first, hijri?.uppercase(Locale.ENGLISH)).joinToString(if (wide || ca) "  |  " else "\n")
 }
 
 
@@ -466,12 +478,41 @@ private fun DevotionalAudioButton(
     }
 }
 
+/** Real volume control for the azaan (0-100), the same setting the Settings screen edits. */
+@Composable
+private fun DevotionalVolume(settings: AppSettings, pal: DevotionalPalette, modifier: Modifier) {
+    val ctx = LocalContext.current
+    var widthPx by remember { mutableStateOf(1f) }
+    val value = settings.azaanVolume.coerceIn(0, 100)
+    fun set(x: Float) {
+        val v = (x / widthPx * 100f).toInt().coerceIn(0, 100)
+        (ctx.applicationContext as? MiqaatApp)?.settings?.update { it.copy(azaanVolume = v) }
+    }
+    Box(modifier.onSizeChanged { widthPx = it.width.toFloat().coerceAtLeast(1f) }
+        .pointerInput(Unit) { detectTapGestures { set(it.x) } }
+        .pointerInput(Unit) { detectHorizontalDragGestures { change, _ -> set(change.position.x) } }
+        .semantics {
+            contentDescription = if (L10n.isUrdu(settings)) "اذان کی آواز" else "Azaan volume"
+            progressBarRangeInfo = ProgressBarRangeInfo(value / 100f, 0f..1f)
+            setProgress { target -> set(target * widthPx); true }
+        }.testTag("friday-devotional-volume")) {
+        Canvas(Modifier.fillMaxSize().padding(horizontal = 10.dp)) {
+            val cy = size.height / 2f
+            val x = size.width * value / 100f
+            drawLine(DevotionalVolumeBlue.copy(alpha = .35f), Offset(0f, cy), Offset(size.width, cy), 3.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round)
+            drawLine(DevotionalVolumeBlue, Offset(0f, cy), Offset(x, cy), 3.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round)
+            drawCircle(Color.White, 7.dp.toPx(), Offset(x, cy))
+            drawCircle(DevotionalVolumeBlue, 7.dp.toPx(), Offset(x, cy), style = Stroke(2.dp.toPx()))
+        }
+    }
+}
+
 @Composable
 private fun DevotionalStatusPill(
     modifier: Modifier, pal: DevotionalPalette, theme: AppTheme, label: String, value: String?, px: Float, urdu: Boolean,
 ) {
     val ca = theme == AppTheme.CELESTIAL_MERIDIAN
-    val fill = if (ca) pal.text else pal.gold
+    val fill = if (ca) pal.text else if (theme == AppTheme.KISWAH) pal.goldLight else pal.gold
     Box(modifier, contentAlignment = Alignment.Center) {
         Row(Modifier.clip(CircleShape).background(fill)
             .padding(start = (px * .85f).dp, end = if (value != null) (px * .25f).dp else (px * .85f).dp, top = (px * .22f).dp, bottom = (px * .22f).dp),
@@ -610,7 +651,7 @@ private fun DevotionalPrayerDisk(
 private fun DevotionalSolar(state: PrayerState, settings: AppSettings, pal: DevotionalPalette, px: Float, modifier: Modifier) {
     val urdu = L10n.isUrdu(settings)
     val shape = RoundedCornerShape(14.dp)
-    Column(modifier.clip(shape).background(Color.Black.copy(alpha = .52f)).border(1.dp, pal.gold.copy(alpha = .40f), shape)
+    Column(modifier.clip(shape).background(Color.Black.copy(alpha = .30f))
         .padding(horizontal = 8.dp, vertical = 4.dp),
         verticalArrangement = Arrangement.SpaceEvenly, horizontalAlignment = Alignment.CenterHorizontally) {
         val items = listOf(Prayer.SUNRISE to L10n.prayer(settings, Prayer.SUNRISE),

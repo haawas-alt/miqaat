@@ -112,7 +112,7 @@ private const val SALAWAT_SHORT_AR = "صَلَّى اللَّهُ عَلَيْه
 /**
  * Wording follows each approved board. Where a generated board line made a religious claim that this app cannot
  * source (for example "a day dearest to him"), the verified wording from DESIGN_SPEC.md is used instead.
- * Design 4's Arabic is the Qur'anic excerpt 2:127 named in the spec for every theme.
+ * Design 4 follows each board's own du'a (accept from us / bless us in this Friday).
  */
 internal fun devotionalCopy(theme: AppTheme, design: Int, urdu: Boolean): DevotionalCopy {
     val ma = theme == AppTheme.MIQAAT
@@ -121,8 +121,7 @@ internal fun devotionalCopy(theme: AppTheme, design: Int, urdu: Boolean): Devoti
         1 -> DevotionalCopy("جُمُعَةٌ مُبَارَكَةٌ", "",
             if (urdu) "جمعہ مبارک" else "Jumu’ah Mubarak",
             when {
-                ka -> ""
-                ma -> if (urdu) "آپ اور آپ کے پیاروں کو جمعہ مبارک۔" else "Blessed Friday to you and your loved ones."
+                ka || ma -> ""
                 else -> if (urdu) "اللہ ہماری عبادت قبول فرمائے اور ہمیں مبارک جمعہ نصیب فرمائے۔" else "May Allah accept our worship and grant us a blessed Friday."
             }, "")
         2 -> DevotionalCopy("سُورَةُ الْكَهْفِ", "",
@@ -141,8 +140,13 @@ internal fun devotionalCopy(theme: AppTheme, design: Int, urdu: Boolean): Devoti
                 else -> if (urdu) "نبی ﷺ پر درود بھیجیں" else "Send salawat on the Prophet ﷺ"
             },
             if (!ma && !ka) (if (urdu) "جمعہ کے دن درود کثرت سے پڑھیں۔" else "Increase your salawat on Friday.") else "", "")
-        else -> DevotionalCopy("رَبَّنَا تَقَبَّلْ مِنَّا", "",
-            if (urdu) "اے ہمارے رب، ہم سے قبول فرما" else "Our Lord, accept from us.", "", "")
+        else -> when {
+            ma -> DevotionalCopy("اللَّهُمَّ تَقَبَّلْ مِنَّا", "", if (urdu) "اے اللہ، ہم سے قبول فرما" else "O Allah, accept from us.", "", "")
+            ka -> DevotionalCopy("اللَّهُمَّ تَقَبَّلْ مِنَّا\nوَمِنْكُمْ صَالِحَ الْأَعْمَالِ", "",
+                if (urdu) "اے اللہ، ہم سے اور آپ سے نیک اعمال قبول فرما" else "O Allah, accept from us and from you the righteous deeds.", "", "")
+            else -> DevotionalCopy("اللَّهُمَّ بَارِكْ لَنَا\nفِي يَوْمِ الْجُمُعَةِ", "",
+                if (urdu) "اے اللہ، ہمیں اس جمعہ میں برکت عطا فرما" else "O Allah, bless us in this Friday.", "", "")
+        }
     }
 }
 
