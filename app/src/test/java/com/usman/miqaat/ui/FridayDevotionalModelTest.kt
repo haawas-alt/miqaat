@@ -67,7 +67,7 @@ class FridayDevotionalModelTest {
 
     @Test fun wordingIsLiveAndThemed() {
         for (theme in listOf(AppTheme.MIQAAT, AppTheme.KISWAH, AppTheme.CELESTIAL_MERIDIAN)) for (d in 1..4) for (ur in listOf(false, true)) {
-            val c = devotionalCopy(theme, d, ur)
+            val c = devotionalCopy(theme, d, ur, tablet = d % 2 == 0)
             assertTrue("$theme $d arabic", c.arabic.isNotBlank()); assertTrue("$theme $d heading", c.heading.isNotBlank())
         }
         assertTrue(devotionalCopy(AppTheme.KISWAH, 4, false).arabic.contains("\n"))

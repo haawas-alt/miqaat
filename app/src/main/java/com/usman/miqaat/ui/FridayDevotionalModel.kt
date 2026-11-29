@@ -105,47 +105,73 @@ internal data class DevotionalCopy(
     val message: String,
     /** CA design 2 shows a small gold label between the heading and the message. */
     val kicker: String,
+    /** True when the live Jumu'ah call-to-action replaces the message block (design 4 on phones, CA tablets). */
+    val cta: Boolean = false,
 )
 
 private const val SALAWAT_SHORT_AR = "صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ"
 
 /**
- * Wording follows each approved board. Where a generated board line made a religious claim that this app cannot
- * source (for example "a day dearest to him"), the verified wording from DESIGN_SPEC.md is used instead.
- * Design 4 follows each board's own du'a (accept from us / bless us in this Friday).
+ * Wording follows each approved board, which differ between phone and tablet sets. Where a generated board line made a
+ * religious claim that this app cannot source (for example "a day dearest to him"), the safer wording is used and the
+ * difference is listed in the discrepancy register. Urdu lines are new and flagged for native review.
  */
-internal fun devotionalCopy(theme: AppTheme, design: Int, urdu: Boolean): DevotionalCopy {
+internal fun devotionalCopy(theme: AppTheme, design: Int, urdu: Boolean, tablet: Boolean = false): DevotionalCopy {
     val ma = theme == AppTheme.MIQAAT
     val ka = theme == AppTheme.KISWAH
+    fun t(en: String, ur: String) = if (urdu) ur else en
+    val salawatLong = "اللَّهُمَّ صَلِّ عَلَى\nمُحَمَّدٍ"
     return when (design) {
-        1 -> DevotionalCopy("جُمُعَةٌ مُبَارَكَةٌ", "",
-            if (urdu) "جمعہ مبارک" else "Jumu’ah Mubarak",
+        1 -> DevotionalCopy("جُمُعَةٌ مُبَارَكَةٌ", "", t("Jumu’ah Mubarak", "جمعہ مبارک"),
             when {
-                ka || ma -> ""
-                else -> if (urdu) "اللہ ہماری عبادت قبول فرمائے اور ہمیں مبارک جمعہ نصیب فرمائے۔" else "May Allah accept our worship and grant us a blessed Friday."
+                ka && tablet -> t("May Allah accept our worship, forgive our sins, and bless our Friday.",
+                    "اللہ ہماری عبادت قبول فرمائے، ہمارے گناہ معاف فرمائے اور ہمارے جمعہ کو بابرکت بنائے۔")
+                !ma && !ka && !tablet -> t("May Allah accept our worship and grant us a blessed Friday.",
+                    "اللہ ہماری عبادت قبول فرمائے اور ہمیں مبارک جمعہ نصیب فرمائے۔")
+                else -> ""
             }, "")
         2 -> DevotionalCopy("سُورَةُ الْكَهْفِ", "",
-            if (ka) (if (urdu) "آج سورۃ الکہف کی تلاوت کریں" else "Recite Surah Al-Kahf today")
-            else (if (urdu) "سورۃ الکہف" else "Surah Al-Kahf"),
             when {
+                ka && tablet -> t("Recite Surah Al-Kahf", "سورۃ الکہف کی تلاوت کریں")
+                ka -> t("Recite Surah Al-Kahf today", "آج سورۃ الکہف کی تلاوت کریں")
+                else -> t("Surah Al-Kahf", "سورۃ الکہف")
+            },
+            when {
+                ma && tablet -> t("Recite Surah Al-Kahf on Friday for light between two Fridays.", "جمعہ کو سورۃ الکہف پڑھیں، دو جمعوں کے درمیان نور کے لیے۔")
+                ma -> t("Recite Surah Al-Kahf today for its great virtue on Friday.", "جمعہ کے دن اس کی بڑی فضیلت کے لیے آج سورۃ الکہف کی تلاوت کریں۔")
+                ka && tablet -> t("A Sunnah for Friday, bringing light for the week ahead.", "جمعہ کی سنت، آنے والے ہفتے کے لیے نور کا ذریعہ۔")
                 ka -> ""
-                ma -> if (urdu) "جمعہ کے دن اس کی بڑی فضیلت کے لیے آج سورۃ الکہف کی تلاوت کریں۔" else "Recite Surah Al-Kahf today for its great virtue on Friday."
-                else -> if (urdu) "اس کے بڑے اجر کے لیے آج سورۃ الکہف کی تلاوت کریں۔" else "Recite Surah Al-Kahf today for its great reward."
+                tablet -> t("Recite Surah Al-Kahf on Friday", "جمعہ کو سورۃ الکہف کی تلاوت کریں")
+                else -> t("Recite Surah Al-Kahf today for its great reward.", "اس کے بڑے اجر کے لیے آج سورۃ الکہف کی تلاوت کریں۔")
             },
-            if (!ma && !ka) (if (urdu) "جمعہ کی سنت" else "A Friday Sunnah") else "")
-        3 -> DevotionalCopy("محمد", SALAWAT_SHORT_AR,
-            when {
-                ma -> if (urdu) "آج، خصوصاً جمعہ کے دن، نبی محمد ﷺ پر درود بھیجیں" else "Send salawat on Prophet Muhammad ﷺ today, especially on Friday."
-                ka -> if (urdu) "آج نبی محمد ﷺ پر کثرت سے درود بھیجیں" else "Send abundant salawat on the Prophet Muhammad ﷺ today"
-                else -> if (urdu) "نبی ﷺ پر درود بھیجیں" else "Send salawat on the Prophet ﷺ"
-            },
-            if (!ma && !ka) (if (urdu) "جمعہ کے دن درود کثرت سے پڑھیں۔" else "Increase your salawat on Friday.") else "", "")
+            if (!ma && !ka && !tablet) t("A Friday Sunnah", "جمعہ کی سنت") else "")
+        3 -> when {
+            tablet && !(theme == AppTheme.CELESTIAL_MERIDIAN) -> DevotionalCopy(salawatLong, "",
+                if (ka) t("Send salawat on the Prophet ﷺ", "نبی ﷺ پر درود بھیجیں") else "",
+                if (ka) t("Increase your salawat today, especially on this blessed day.", "آج، خصوصاً اس مبارک دن، درود کثرت سے پڑھیں۔")
+                else t("Send salawat on the Prophet Muhammad ﷺ often, especially on Friday.", "نبی محمد ﷺ پر کثرت سے درود بھیجیں، خصوصاً جمعہ کے دن۔"), "")
+            else -> DevotionalCopy("محمد", SALAWAT_SHORT_AR,
+                when {
+                    ma -> t("Send salawat on Prophet Muhammad ﷺ today, especially on Friday.", "آج، خصوصاً جمعہ کے دن، نبی محمد ﷺ پر درود بھیجیں")
+                    ka -> t("Send abundant salawat on the Prophet Muhammad ﷺ today", "آج نبی محمد ﷺ پر کثرت سے درود بھیجیں")
+                    tablet -> t("Send salawat on the Prophet Muhammad ﷺ on Friday", "جمعہ کے دن نبی محمد ﷺ پر درود بھیجیں")
+                    else -> t("Send salawat on the Prophet ﷺ", "نبی ﷺ پر درود بھیجیں")
+                },
+                if (!ma && !ka && !tablet) t("Increase your salawat on Friday.", "جمعہ کے دن درود کثرت سے پڑھیں۔") else "", "")
+        }
         else -> when {
-            ma -> DevotionalCopy("اللَّهُمَّ تَقَبَّلْ مِنَّا", "", if (urdu) "اے اللہ، ہم سے قبول فرما" else "O Allah, accept from us.", "", "")
+            tablet && ma -> DevotionalCopy("دُعَاءُ يَوْمِ الْجُمُعَةِ", "", t("Friday Dua", "جمعہ کی دعا"),
+                t("O Allah, accept our worship, forgive our sins, and bless us in this life and the Hereafter.",
+                    "اے اللہ، ہماری عبادت قبول فرما، ہمارے گناہ معاف فرما اور دنیا و آخرت میں ہمیں برکت عطا فرما۔"), "")
+            tablet && ka -> DevotionalCopy("دُعَاءُ يَوْمِ الْجُمُعَةِ", "", t("Friday Du’a", "جمعہ کی دعا"),
+                t("A blessed time to make du’a. May Allah accept from us and from you.", "دعا کا مبارک وقت۔ اللہ ہم سے اور آپ سے قبول فرمائے۔"), "")
+            tablet -> DevotionalCopy("اللَّهُمَّ تَقَبَّلْ مِنَّا\nوَمِنْكُمْ صَالِحَ الْأَعْمَالِ", "",
+                t("O Allah, accept from us and from you our righteous deeds.", "اے اللہ، ہم سے اور آپ سے نیک اعمال قبول فرما۔"), "", "", cta = true)
+            ma -> DevotionalCopy("اللَّهُمَّ تَقَبَّلْ مِنَّا", "", t("O Allah, accept from us.", "اے اللہ، ہم سے قبول فرما"), "", "", cta = true)
             ka -> DevotionalCopy("اللَّهُمَّ تَقَبَّلْ مِنَّا\nوَمِنْكُمْ صَالِحَ الْأَعْمَالِ", "",
-                if (urdu) "اے اللہ، ہم سے اور آپ سے نیک اعمال قبول فرما" else "O Allah, accept from us and from you the righteous deeds.", "", "")
+                t("O Allah, accept from us and from you the righteous deeds.", "اے اللہ، ہم سے اور آپ سے نیک اعمال قبول فرما"), "", "", cta = true)
             else -> DevotionalCopy("اللَّهُمَّ بَارِكْ لَنَا\nفِي يَوْمِ الْجُمُعَةِ", "",
-                if (urdu) "اے اللہ، ہمیں اس جمعہ میں برکت عطا فرما" else "O Allah, bless us in this Friday.", "", "")
+                t("O Allah, bless us in this Friday.", "اے اللہ، ہمیں اس جمعہ میں برکت عطا فرما"), "", "", cta = true)
         }
     }
 }

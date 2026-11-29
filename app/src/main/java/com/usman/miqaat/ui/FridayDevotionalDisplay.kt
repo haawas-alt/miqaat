@@ -243,7 +243,6 @@ internal fun FridayDevotionalDisplay(
     val theme = settings.theme
     val pal = devotionalPalette(theme)
     val urdu = L10n.isUrdu(settings)
-    val baseCopy = devotionalCopy(theme, design, urdu)
     val status = fridayStatus(settings, state)
     val cta = devotionalCta(fridayCtaState(settings, state), urdu)
     // Physical positions are identical in English and Urdu; text inside each region keeps its own direction.
@@ -277,7 +276,7 @@ internal fun FridayDevotionalDisplay(
             Box(Modifier.fillMaxSize()
                 .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onDismiss)
                 .safeDrawingPadding()) {
-                DevotionalLayer(state, settings, design, theme, pal, urdu, baseCopy, status, cta, frame, wide, tablet)
+                DevotionalLayer(state, settings, design, theme, pal, urdu, status, cta, frame, wide, tablet)
             }
         }
     }
@@ -286,7 +285,7 @@ internal fun FridayDevotionalDisplay(
 @Composable
 private fun DevotionalLayer(
     state: PrayerState, settings: AppSettings, design: Int, theme: AppTheme, pal: DevotionalPalette, urdu: Boolean,
-    copy0: DevotionalCopy, status: FridayStatus?, cta: Pair<String, String>, frame0: Frame, wide: Boolean, tablet: Boolean,
+    status: FridayStatus?, cta: Pair<String, String>, frame0: Frame, wide: Boolean, tablet: Boolean,
 ) = BoxWithConstraints(Modifier.fillMaxSize()) {
     val ma0 = theme == AppTheme.MIQAAT
     val frame = when {
@@ -306,13 +305,11 @@ private fun DevotionalLayer(
     val d3 = design == 3
     val d4 = design == 4
     // MA design 1 carries a short blessing panel on the landscape and tablet boards only.
-    val kaTabletMessage = if (theme == AppTheme.KISWAH && tablet) when (design) {
-        1 -> if (urdu) "اللہ ہماری عبادت قبول فرمائے، ہمارے گناہ معاف فرمائے اور ہمارے جمعہ کو بابرکت بنائے۔" else "May Allah accept our worship, forgive our sins, and bless our Friday."
-        2 -> if (urdu) "جمعہ کی سنت، آنے والے ہفتے کے لیے نور کا ذریعہ۔" else "A Sunnah for Friday, bringing light for the week ahead."
-        else -> null } else null
-    val copy1 = if (kaTabletMessage != null) copy0.copy(message = kaTabletMessage) else copy0
-    val copy = if (ma && design == 1 && (wide || tablet) && copy1.message.isEmpty())
-        copy1.copy(message = if (urdu) "آپ اور آپ کے پیاروں کو جمعہ مبارک۔" else "Blessed Friday to you and your loved ones.") else copy1
+    val copy0 = devotionalCopy(theme, design, urdu, tablet)
+    // MA design 1 carries a short blessing panel on the phone-landscape board only.
+    val copy = if (ma && design == 1 && wide && !tablet && copy0.message.isEmpty())
+        copy0.copy(message = if (urdu) "آپ اور آپ کے پیاروں کو جمعہ مبارک۔" else "Blessed Friday to you and your loved ones.") else copy0
+    val muhammad = copy.arabicSub.isNotEmpty()
 
     // --- Header ---------------------------------------------------------------------------------------------------
     if (ma) DevotionalBrand(rg(frame.brand).testTag("friday-devotional-brand"), pal, frame.brandPx * k,
@@ -352,11 +349,11 @@ private fun DevotionalLayer(
     // --- Hero: Arabic, heading, message / call to action ---------------------------------------------------------
     val arabicR = frame.arabic
     Box(rg(arabicR).testTag("friday-devotional-hero")) { }
-    if (d3) DevotionalMuhammad(rg(arabicR).testTag("friday-devotional-arabic"), pal, ka, frame.arabicPx * k, copy)
-    else FitText(rg(arabicR).testTag("friday-devotional-arabic"), frame.arabicPx * k * (if (d4 && copy.arabic.contains('\n')) .78f else 1f), pal.gold, DevotionalThuluth, weight = FontWeight.Bold,
-        maxLines = if (d4) 2 else 1, lineFactor = 1.35f) { _ -> AnnotatedString(copy.arabic) }
+    if (muhammad) DevotionalMuhammad(rg(arabicR).testTag("friday-devotional-arabic"), pal, ka, frame.arabicPx * k, copy)
+    else FitText(rg(arabicR).testTag("friday-devotional-arabic"), frame.arabicPx * k * (if (copy.arabic.contains('\n')) .78f else 1f), pal.gold, DevotionalThuluth, weight = FontWeight.Bold,
+        maxLines = if (copy.arabic.contains('\n')) 2 else 1, lineFactor = 1.35f) { _ -> AnnotatedString(copy.arabic) }
 
-    val caps = !urdu && when (theme) { AppTheme.MIQAAT -> design <= 2; AppTheme.KISWAH -> true; else -> design <= 3 }
+    val caps = !urdu && when (theme) { AppTheme.MIQAAT -> design <= 2 || (tablet && design == 4); AppTheme.KISWAH -> true; else -> if (tablet) design <= 2 else design <= 3 }
     val hasMsg = copy.message.isNotEmpty() || copy.kicker.isNotEmpty()
     val headH = frame.heading.h * (if (d3) (if (hasMsg) 1.5f else 2.4f) else 1f)
     val headR = frame.heading.copy(h = headH)
@@ -370,10 +367,10 @@ private fun DevotionalLayer(
 
     val msgY = frame.heading.y + headH + (frame.message.y - frame.heading.y - frame.heading.h).coerceAtLeast(0f)
     val msgR = frame.message.copy(y = msgY)
-    if (d4) {
+    if (copy.cta) {
         DevotionalCta(rg(msgR.copy(h = msgR.h * .86f)).testTag("friday-devotional-message"), pal, theme, cta, frame.messagePx * k)
     } else if (hasMsg) {
-        val panel = ma && (design == 2 || (design == 1 && (wide || tablet)))
+        val panel = ma && !tablet && (design == 2 || (design == 1 && wide))
         DevotionalMessage(rg(msgR).testTag("friday-devotional-message"), pal, copy, panel, urdu, frame.messagePx * k)
     }
 
