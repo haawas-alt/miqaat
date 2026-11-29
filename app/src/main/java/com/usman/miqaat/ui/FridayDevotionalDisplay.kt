@@ -291,9 +291,10 @@ private fun DevotionalLayer(
     val ma0 = theme == AppTheme.MIQAAT
     val frame = when {
         // Kiswah and Celestial tablet-landscape boards centre the hero column; Miqaat keeps its right-hand column.
-        wide && tablet && !ma0 -> frame0.copy(clock = frame0.clock.copy(x = .30f, w = .52f), date = frame0.date.copy(x = .30f, w = .52f),
-            status = frame0.status.copy(x = .30f, w = .52f), arabic = frame0.arabic.copy(x = .30f, w = .52f),
-            heading = frame0.heading.copy(x = .30f, w = .52f), message = frame0.message.copy(x = .28f, w = .56f))
+        wide && tablet && !ma0 -> frame0.copy(clock = frame0.clock.copy(x = .36f, w = .56f), date = frame0.date.copy(x = .36f, w = .56f),
+            status = frame0.status.copy(x = .36f, w = .56f), arabic = frame0.arabic.copy(x = .36f, w = .56f),
+            heading = frame0.heading.copy(x = .36f, w = .56f), message = frame0.message.copy(x = .44f, w = .40f),
+            solar = frame0.solar.copy(x = .275f, w = .145f))
         design == 3 && theme == AppTheme.KISWAH && !wide -> frame0.copy(arabic = frame0.arabic.copy(y = frame0.arabic.y - .03f, h = frame0.arabic.h * 1.32f),
             heading = frame0.heading.copy(y = frame0.heading.y + .06f))
         else -> frame0
