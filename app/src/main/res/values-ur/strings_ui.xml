@@ -640,4 +640,7 @@
     <string name="s_jummah_homepage">جمعہ کا ہوم صفحہ</string>
     <string name="s_jummah_preview">جمعہ کا پیش منظر</string>
     <string name="s_jummah_preview_detail">کسی بھی دن موجودہ تھیم میں جمعہ کا پیش منظر دیکھیں۔ نماز کی ترتیبات اور الارم تبدیل نہیں ہوں گے؛ نکلنے کے لیے واپس جائیں۔</string>
+    <string name="s_friday_devotional_preview">جمعہ کی دعائیہ سکرین</string>
+    <string name="s_friday_devotional_preview_detail">اپنی موجودہ تھیم میں جمعہ کے چار ڈیزائنوں میں سے کوئی ایک کسی بھی دن دیکھیں۔ کچھ تبدیل نہیں ہوتا؛ سکرین پر ٹیپ کریں یا واپس دبائیں۔</string>
+    <string name="s_friday_devotional_gallery_note">پرئیر گیلری کا اپنا جمعہ کا ہوم ہے۔ جمعہ کی دعائیہ سکرین دیکھنے کے لیے میقات، کسوہ یا سیلیسٹیل میریڈین تھیم منتخب کریں۔</string>
 </resources>

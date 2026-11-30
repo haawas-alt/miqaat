@@ -640,4 +640,7 @@
     <string name="s_jummah_homepage">Jummah homepage</string>
     <string name="s_jummah_preview">Jummah preview</string>
     <string name="s_jummah_preview_detail">Preview Friday in your current theme, on any day. Your prayer settings and alarms stay unchanged; press Back to leave.</string>
+    <string name="s_friday_devotional_preview">Friday devotional display</string>
+    <string name="s_friday_devotional_preview_detail">Preview one of the four Friday devotional designs in your current theme, on any day. Nothing is changed; tap the screen or press Back to leave.</string>
+    <string name="s_friday_devotional_gallery_note">Prayer Gallery keeps its own Friday home. Switch to Miqaat, Kiswah or Celestial Meridian to preview the Friday devotional display.</string>
 </resources>

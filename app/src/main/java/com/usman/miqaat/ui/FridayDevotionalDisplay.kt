@@ -266,6 +266,7 @@ private val FrameTabletLandscape = Frame(1280f, 800f,
 @Composable
 internal fun FridayDevotionalDisplay(
     state: PrayerState, settings: AppSettings, actions: HomeActions, design: Int, onDismiss: () -> Unit,
+    live: Boolean = true,
 ) {
     val theme = settings.theme
     val pal = devotionalPalette(theme)
@@ -303,7 +304,7 @@ internal fun FridayDevotionalDisplay(
             Box(Modifier.fillMaxSize()
                 .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onDismiss)
                 .safeDrawingPadding()) {
-                DevotionalLayer(state, settings, design, theme, pal, urdu, status, cta, frame, wide, tablet)
+                DevotionalLayer(state, settings, design, theme, pal, urdu, status, cta, frame, wide, tablet, live)
             }
         }
     }
@@ -312,7 +313,7 @@ internal fun FridayDevotionalDisplay(
 @Composable
 private fun DevotionalLayer(
     state: PrayerState, settings: AppSettings, design: Int, theme: AppTheme, pal: DevotionalPalette, urdu: Boolean,
-    status: FridayStatus?, cta: Pair<String, String>, frame0: Frame, wide: Boolean, tablet: Boolean,
+    status: FridayStatus?, cta: Pair<String, String>, frame0: Frame, wide: Boolean, tablet: Boolean, live: Boolean = true,
 ) = BoxWithConstraints(Modifier.fillMaxSize()) {
     val ma0 = theme == AppTheme.MIQAAT
     val frame = when {
@@ -342,12 +343,12 @@ private fun DevotionalLayer(
     if (ma) DevotionalBrand(rg(frame.brand).testTag("friday-devotional-brand"), pal, frame.brandPx * k,
         maxHeight * frame.brand.h)
     DevotionalAudioButton(state, settings, pal, ma,
-        Modifier.offset(maxWidth * frame.audio.x, maxHeight * frame.audio.y), maxOf(40.dp, 40.dp * k))
+        Modifier.offset(maxWidth * frame.audio.x, maxHeight * frame.audio.y), maxOf(40.dp, 40.dp * k), live)
 
     if (!ma) {
         val start = maxWidth * frame.audio.x + 56.dp
         val end = if (wide) maxWidth * frame.clock.x - 8.dp else maxWidth * .40f
-        if (end - start >= 72.dp) DevotionalVolume(settings, pal, Modifier.offset(start, maxHeight * frame.audio.y).size(end - start, 48.dp))
+        if (end - start >= 72.dp) DevotionalVolume(settings, pal, Modifier.offset(start, maxHeight * frame.audio.y).size(end - start, 48.dp), live)
     }
     FitText(rg(frame.clock).testTag("friday-devotional-clock"), frame.clockPx * k, pal.text, Cormorant,
         weight = FontWeight.Medium, lineFactor = 1.05f, tracking = -.02f) { s ->
@@ -512,7 +513,7 @@ private fun DevotionalBrand(modifier: Modifier, pal: DevotionalPalette, px: Floa
 /** A real control: toggles the azaan sound for the next prayer through the same setting and alarm schedule as Settings. */
 @Composable
 private fun DevotionalAudioButton(
-    state: PrayerState, settings: AppSettings, pal: DevotionalPalette, gold: Boolean, modifier: Modifier, circle: Dp,
+    state: PrayerState, settings: AppSettings, pal: DevotionalPalette, gold: Boolean, modifier: Modifier, circle: Dp, live: Boolean = true,
 ) {
     val ctx = LocalContext.current
     val prayer = state.next.takeIf { it.isPrayer }
@@ -523,7 +524,8 @@ private fun DevotionalAudioButton(
     val touch = maxOf(48.dp, circle)
     Box(modifier.size(touch).clickable(role = Role.Button) {
         val app = ctx.applicationContext as? MiqaatApp
-        if (app != null && prayer != null) {
+        // A Settings preview must never change the real azaan settings or alarms.
+        if (live && app != null && prayer != null) {
             app.settings.update { it.copy(azaanEnabled = it.azaanEnabled + (prayer to !on)) }
             AzaanScheduler.reschedule(ctx)
         }
@@ -540,13 +542,13 @@ private fun DevotionalAudioButton(
 
 /** Real volume control for the azaan (0-100), the same setting the Settings screen edits. */
 @Composable
-private fun DevotionalVolume(settings: AppSettings, pal: DevotionalPalette, modifier: Modifier) {
+private fun DevotionalVolume(settings: AppSettings, pal: DevotionalPalette, modifier: Modifier, live: Boolean = true) {
     val ctx = LocalContext.current
     var widthPx by remember { mutableStateOf(1f) }
     val value = settings.azaanVolume.coerceIn(0, 100)
     fun set(x: Float) {
         val v = (x / widthPx * 100f).toInt().coerceIn(0, 100)
-        (ctx.applicationContext as? MiqaatApp)?.settings?.update { it.copy(azaanVolume = v) }
+        if (live) (ctx.applicationContext as? MiqaatApp)?.settings?.update { it.copy(azaanVolume = v) }
     }
     Box(modifier.onSizeChanged { widthPx = it.width.toFloat().coerceAtLeast(1f) }
         .pointerInput(Unit) { detectTapGestures { set(it.x) } }

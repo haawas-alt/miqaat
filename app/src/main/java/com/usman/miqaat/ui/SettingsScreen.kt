@@ -669,6 +669,9 @@ private fun TestSection(store: SettingsStore, s: AppSettings) {
     val ctx = LocalContext.current
     var jummahPreview by rememberSaveable { mutableStateOf(false) }
     if (jummahPreview) JummahHomepagePreview(s) { jummahPreview = false }
+    var devotionalDesign by rememberSaveable { mutableStateOf(1) }
+    var devotionalPreview by rememberSaveable { mutableStateOf(false) }
+    if (devotionalPreview) FridayDevotionalPreview(s, devotionalDesign) { devotionalPreview = false }
     Heading(Str[R.string.s_test_preview], Str[R.string.s_run_any_part_of_the_experience])
     Text(Str[R.string.s_theme], fontFamily = Cormorant, fontSize = 24.sp, color = tk.contentPrimary)
     // Same action as Display & art, but as a compact chip row: the large theme cards belong to Display & art only.
@@ -711,6 +714,15 @@ private fun TestSection(store: SettingsStore, s: AppSettings) {
     Text(Str[R.string.s_home_screen_modes], fontFamily = Cormorant, fontSize = 24.sp, color = tk.contentPrimary)
     SettingRow(Str[R.string.s_jummah_homepage], Str[R.string.s_jummah_preview_detail]) {
         Box(Modifier.testTag("jummah-preview-launch")) { GoldButton(Str[R.string.s_preview]) { jummahPreview = true } }
+    }
+    SettingRow(Str[R.string.s_friday_devotional_preview],
+        if (fridayDevotionalPreviewAvailable(s.theme)) Str[R.string.s_friday_devotional_preview_detail] else Str[R.string.s_friday_devotional_gallery_note]) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (fridayDevotionalPreviewAvailable(s.theme)) {
+                Stepper(devotionalDesign, 1, 4, 1, "") { v -> devotionalDesign = v }
+                Box(Modifier.testTag("friday-devotional-preview-launch")) { GoldButton(Str[R.string.s_preview]) { devotionalPreview = true } }
+            }
+        }
     }
     SettingRow(Str[R.string.s_rama_n_mode], Str[R.string.s_force_it_on_to_see_suhoor]) {
         Chips(RamadanMode.entries.map { it.text }, RamadanMode.entries.indexOf(s.ramadanMode)) { i -> store.update { it.copy(ramadanMode = RamadanMode.entries[i]) } }
