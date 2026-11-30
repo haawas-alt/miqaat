@@ -388,11 +388,11 @@ private fun DevotionalLayer(
     val msgY = frame.heading.y + headH + (frame.message.y - frame.heading.y - frame.heading.h).coerceAtLeast(0f)
     val headText = if (caps) copy.heading.uppercase(Locale.ENGLISH) else copy.heading
     if (!wide) {
-        // Feathered reading band behind the heading and message on portrait screens, so text stays above 4.5:1 over bright art.
-        val top = headR.y - .012f
+        // Feathered reading band behind the Arabic, heading and message on portrait screens, so text stays above 4.5:1 over bright art.
+        val top = frame.arabic.y - .01f
         val bottom = (if (hasMsg || copy.cta) msgY + frame.message.h else headR.y + headR.h) + .012f
         Box(Modifier.offset(0.dp, maxHeight * top).size(maxWidth, maxHeight * (bottom - top)).background(Brush.verticalGradient(
-            0f to Color.Transparent, .16f to pal.base.copy(alpha = .62f), .84f to pal.base.copy(alpha = .62f), 1f to Color.Transparent)))
+            0f to Color.Transparent, .12f to pal.base.copy(alpha = .68f), .88f to pal.base.copy(alpha = .68f), 1f to Color.Transparent)))
     }
     FitText(rg(headR).testTag("friday-devotional-heading"), frame.headingPx * k, pal.text,
         if (urdu) Nastaliq else if (caps) Cinzel else Cormorant, maxLines = if (d3 || d4) 3 else 2,
