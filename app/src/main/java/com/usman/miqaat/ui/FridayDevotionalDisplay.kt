@@ -33,10 +33,6 @@ import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.graphics.BlendMode
-import androidx.compose.ui.graphics.CompositingStrategy
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -44,7 +40,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shadow
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -110,16 +105,9 @@ private fun calligraphyRes(text: String): Int? = when (ArabicMarks.replace(text,
 
 @Composable
 private fun CalligraphyArt(res: Int, text: String, tint: Color, modifier: Modifier) {
-    // The lettering is white-on-alpha; a vertical highlight-to-shade gold wash is drawn over it (SrcIn keeps only the strokes),
-    // like the gilded calligraphy on the boards.
-    val light = lerp(tint, Color.White, .38f)
-    val shade = lerp(tint, Color.Black, .22f)
-    Image(painterResource(res), text, modifier.semantics { contentDescription = text }
-        .graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen)
-        .drawWithContent {
-            drawContent()
-            drawRect(Brush.verticalGradient(0f to light, .5f to tint, 1f to shade), blendMode = BlendMode.SrcIn)
-        }, contentScale = ContentScale.Fit)
+    // The lettering is white-on-alpha; a tint keeps only the strokes in the theme gold.
+    Image(painterResource(res), text, modifier.semantics { contentDescription = text },
+        contentScale = ContentScale.Fit, colorFilter = ColorFilter.tint(tint))
 }
 
 /** Artwork: clean, text-free layers; one portrait and one landscape master per design. */
