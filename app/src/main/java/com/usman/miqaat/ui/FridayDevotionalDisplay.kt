@@ -83,6 +83,32 @@ import java.util.Locale
 
 private val DevotionalThuluth = FontFamily(Font(R.font.amiri_bold, FontWeight.Bold))
 
+private val ArabicMarks = Regex("[\\u064B-\\u065F\\u0670]")
+
+/**
+ * Hand-drawn Thuluth-style lettering for the fixed devotional phrases (white-on-alpha, tinted with the theme gold).
+ * Keyed by the phrase without vowel marks so the lookup does not depend on how the marks are ordered in the source text;
+ * anything not listed falls back to the Amiri text, which is always correct by construction.
+ */
+private fun calligraphyRes(text: String): Int? = when (ArabicMarks.replace(text, "").replace(Regex("\\s+"), " ").trim()) {
+        "جمعة مباركة" -> R.drawable.friday_cal_01_jumuah_mubarak
+        "سورة الكهف" -> R.drawable.friday_cal_02_surah_alkahf
+        "محمد" -> R.drawable.friday_cal_03a_muhammad
+        "صلى الله عليه وسلم" -> R.drawable.friday_cal_03b_salawat_short
+        "اللهم صل على محمد" -> R.drawable.friday_cal_04_allahumma_salli
+        "اللهم تقبل منا" -> R.drawable.friday_cal_05_taqabbal_minna
+        "اللهم تقبل منا ومنكم صالح الأعمال" -> R.drawable.friday_cal_06_taqabbal_minna_wa_minkum
+        "اللهم بارك لنا في يوم الجمعة" -> R.drawable.friday_cal_07_barik_lana
+        "دعاء يوم الجمعة" -> R.drawable.friday_cal_08_dua_yawm_aljumuah
+    else -> null
+}
+
+@Composable
+private fun CalligraphyArt(res: Int, text: String, tint: Color, modifier: Modifier) {
+    Image(painterResource(res), text, modifier.semantics { contentDescription = text },
+        contentScale = ContentScale.Fit, colorFilter = ColorFilter.tint(tint))
+}
+
 /** Artwork: clean, text-free layers; one portrait and one landscape master per design. */
 private fun devotionalArt(theme: AppTheme, design: Int, wide: Boolean): Int {
     val d = design.coerceIn(1, 4)
@@ -350,6 +376,7 @@ private fun DevotionalLayer(
     val arabicR = frame.arabic
     Box(rg(arabicR).testTag("friday-devotional-hero")) { }
     if (muhammad) DevotionalMuhammad(rg(arabicR).testTag("friday-devotional-arabic"), pal, ka, frame.arabicPx * k, copy)
+    else if (calligraphyRes(copy.arabic) != null) CalligraphyArt(calligraphyRes(copy.arabic)!!, copy.arabic, pal.gold, rg(arabicR).testTag("friday-devotional-arabic"))
     else FitText(rg(arabicR).testTag("friday-devotional-arabic"), frame.arabicPx * k * (if (copy.arabic.contains('\n')) .78f else 1f), pal.gold, DevotionalThuluth, weight = FontWeight.Bold,
         maxLines = if (copy.arabic.contains('\n')) 2 else 1, lineFactor = 1.35f) { _ -> AnnotatedString(copy.arabic) }
 
@@ -550,6 +577,11 @@ private fun DevotionalStatusPill(
 /** Design 3: the Prophet's name in thuluth with the small salawat line, on a double ring for Kiswah. */
 @Composable
 private fun DevotionalMuhammad(modifier: Modifier, pal: DevotionalPalette, medallion: Boolean, px: Float, copy: DevotionalCopy) {
+    @Composable fun Hero(m: Modifier, text: String, color: Color, size: Float, line: Float, lines: Int) {
+        val res = calligraphyRes(text)
+        if (res != null) CalligraphyArt(res, text, color, m)
+        else FitText(m, size, color, DevotionalThuluth, weight = FontWeight.Bold, maxLines = lines, lineFactor = line) { _ -> AnnotatedString(text) }
+    }
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
         val d = minOf(maxWidth, maxHeight)
         if (medallion) Canvas(Modifier.size(d)) {
@@ -559,13 +591,13 @@ private fun DevotionalMuhammad(modifier: Modifier, pal: DevotionalPalette, medal
         }
         if (medallion) {
             Column(Modifier.size(d * .76f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                FitText(Modifier.fillMaxWidth().weight(.30f), px * .55f, pal.goldLight, DevotionalThuluth, weight = FontWeight.Bold, lineFactor = 1.5f) { _ -> AnnotatedString(copy.arabicSub) }
-                FitText(Modifier.fillMaxWidth().weight(.70f), px * 1.3f, pal.gold, DevotionalThuluth, weight = FontWeight.Bold, lineFactor = 1.3f) { _ -> AnnotatedString(copy.arabic) }
+                Hero(Modifier.fillMaxWidth().weight(.30f), copy.arabicSub, pal.goldLight, px * .55f, 1.5f, 1)
+                Hero(Modifier.fillMaxWidth().weight(.70f), copy.arabic, pal.gold, px * 1.3f, 1.3f, 1)
             }
         } else {
             Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
-                FitText(Modifier.fillMaxHeight().weight(.36f), px * .6f, pal.goldLight, DevotionalThuluth, weight = FontWeight.Bold, maxLines = 2, lineFactor = 1.6f) { _ -> AnnotatedString(copy.arabicSub) }
-                FitText(Modifier.fillMaxHeight().weight(.64f), px * 2.5f, pal.gold, DevotionalThuluth, weight = FontWeight.Bold, lineFactor = 1.3f) { _ -> AnnotatedString(copy.arabic) }
+                Hero(Modifier.fillMaxHeight().weight(.36f), copy.arabicSub, pal.goldLight, px * .6f, 1.6f, 2)
+                Hero(Modifier.fillMaxHeight().weight(.64f), copy.arabic, pal.gold, px * 2.5f, 1.3f, 1)
             }
         }
     }
