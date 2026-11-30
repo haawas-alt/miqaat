@@ -1,0 +1,44 @@
+name: Friday test pre-release
+# One-off: attach the already-built, already-validated signed testing APK of run 46392531573 to a GitHub *pre-release* so it has a
+# plain download link. Does not rebuild, does not touch main, Play, or the "latest" release.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['fix/friday-devotional-recovery-20261129']
+    paths: ['.github/workflows/friday-test-prerelease.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: '46392531573'
+      SHA: 42cd20040b46e83fd1fff3dee6dd5f730be42cd5
+    steps:
+      - name: Download the validated candidate
+        run: gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n "signed-candidate-$RUN_ID" -D dl
+      - name: Verify before attaching
+        run: |
+          set -euo pipefail
+          ls -la dl
+          grep -q "commit=$SHA" dl/PROVENANCE.txt
+          want="$(grep ' candidate/Miqaat.apk$' dl/SHA256SUMS | cut -d' ' -f1)"
+          got="$(sha256sum dl/Miqaat.apk | cut -d' ' -f1)"
+          test -n "$want" && test "$want" = "$got"
+          BT="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          "$BT/apksigner" verify --print-certs dl/Miqaat.apk
+          echo "apk_sha256=$got" >> "$GITHUB_ENV"
+      - name: Create public pre-release
+        run: |
+          set -euo pipefail
+          mkdir out
+          cp dl/Miqaat.apk out/Miqaat-friday-devotional-test.apk
+          printf '%s  Miqaat-friday-devotional-test.apk\n' "$apk_sha256" > out/Miqaat-friday-devotional-test.apk.sha256
+          tag="friday-devotional-test-${SHA:0:7}"
+          gh release create "$tag" out/* -R "$GITHUB_REPOSITORY" --target "$SHA" --prerelease --latest=false \
+            --title "Friday devotional TEST build ${SHA:0:7}" \
+            --notes "Testing build only. Not a production release; not published to Play. Built and validated by run $RUN_ID from commit $SHA. SHA-256 of the APK: $apk_sha256. Open Settings > Try it now > Friday devotional display to preview the four designs on any day."
+          echo "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/Miqaat-friday-devotional-test.apk"
