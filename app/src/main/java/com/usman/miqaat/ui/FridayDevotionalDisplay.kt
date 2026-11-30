@@ -266,8 +266,8 @@ private val FrameTabletLandscape = Frame(1280f, 800f,
 @Composable
 internal fun FridayDevotionalDisplay(
     state: PrayerState, settings: AppSettings, actions: HomeActions, design: Int, onDismiss: () -> Unit,
-    live: Boolean = true,
 ) {
+    val live = LocalFridayDevotionalLive.current
     val theme = settings.theme
     val pal = devotionalPalette(theme)
     val urdu = L10n.isUrdu(settings)

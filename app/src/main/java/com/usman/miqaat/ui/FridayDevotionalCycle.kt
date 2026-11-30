@@ -9,6 +9,9 @@ import java.time.ZonedDateTime
 /** MainActivity disables the foreground timer while another screen or an azaan owns focus. */
 internal val LocalFridayDevotionalAllowed = compositionLocalOf { true }
 
+/** False inside the Settings preview: its audio and volume controls must not change real settings or alarms. */
+internal val LocalFridayDevotionalLive = compositionLocalOf { true }
+
 /** A foreground-only clock. It never changes prayer, alarm, or persisted theme state. */
 internal class FridayDevotionalCycle(
     private val homeMillis: Long = 300_000L,

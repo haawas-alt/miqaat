@@ -2,6 +2,7 @@ package com.usman.miqaat.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -27,7 +28,9 @@ internal fun FridayDevotionalPreview(saved: AppSettings, design: Int, onClose: (
     val state = remember(s, now) { PrayerEngine.state(s, now) }
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         BackHandler(onBack = onClose)
-        FridayDevotionalDisplay(state, s,
-            HomeActions({}, onClose, onClose, {}, {}, {}, {}, false, onClose, {}), design.coerceIn(1, 4), onClose, live = false)
+        CompositionLocalProvider(LocalFridayDevotionalLive provides false) {
+            FridayDevotionalDisplay(state, s,
+                HomeActions({}, onClose, onClose, {}, {}, {}, {}, false, onClose, {}), design.coerceIn(1, 4), onClose)
+        }
     }
 }
