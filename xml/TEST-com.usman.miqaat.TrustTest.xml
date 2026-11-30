@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.usman.miqaat.TrustTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:16:31.522Z" hostname="runnervm3lb7s" time="0.02">
+  <properties/>
+  <testcase name="bearingNormalisation" classname="com.usman.miqaat.TrustTest" time="0.0"/>
+  <testcase name="magneticHeadingIsCorrectedByDeclination" classname="com.usman.miqaat.TrustTest" time="0.003"/>
+  <testcase name="turnDirectionsAreShortestWay" classname="com.usman.miqaat.TrustTest" time="0.006"/>
+  <testcase name="zoneMismatchIsNoticed" classname="com.usman.miqaat.TrustTest" time="0.005"/>
+  <testcase name="readyOnlyWhenPlaceChosenAndSetupFinished" classname="com.usman.miqaat.TrustTest" time="0.0"/>
+  <testcase name="finishingSetupWithoutAPlaceIsNotReady" classname="com.usman.miqaat.TrustTest" time="0.002"/>
+  <testcase name="qiblaBearingsForKnownCities" classname="com.usman.miqaat.TrustTest" time="0.001"/>
+  <testcase name="freshInstallIsUnconfigured" classname="com.usman.miqaat.TrustTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.usman.miqaat.ThemeTokensTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:16:31.477Z" hostname="runnervm3lb7s" time="0.042">
+  <properties/>
+  <testcase name="screenTextRolesMeetAAOnNewThemes" classname="com.usman.miqaat.ThemeTokensTest" time="0.029"/>
+  <testcase name="textRolesMeetAA" classname="com.usman.miqaat.ThemeTokensTest" time="0.005"/>
+  <testcase name="everyThemeHasItsOwnTokens" classname="com.usman.miqaat.ThemeTokensTest" time="0.0"/>
+  <testcase name="unknownStoredThemeFallsBackToDefault" classname="com.usman.miqaat.ThemeTokensTest" time="0.001"/>
+  <testcase name="timetableTextMeetsAAOnTintedRows" classname="com.usman.miqaat.ThemeTokensTest" time="0.002"/>
+  <testcase name="lightAndDarkAreWhatTheyClaim" classname="com.usman.miqaat.ThemeTokensTest" time="0.001"/>
+  <testcase name="fourThemesInOrderWithStableNames" classname="com.usman.miqaat.ThemeTokensTest" time="0.0"/>
+  <testcase name="everyThemeHasAzaanSkiesForEveryPhase" classname="com.usman.miqaat.ThemeTokensTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

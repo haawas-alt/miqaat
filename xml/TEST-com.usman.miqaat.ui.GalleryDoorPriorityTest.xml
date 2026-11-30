@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.usman.miqaat.ui.GalleryDoorPriorityTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:31:02.579Z" hostname="runnervm3lb7s" time="0.004">
+  <properties/>
+  <testcase name="shortListsAndEmptyListsRetainTheirActions" classname="com.usman.miqaat.ui.GalleryDoorPriorityTest" time="0.004"/>
+  <testcase name="adhkarKeepsPriorityAndCallbackInBothLanguagesWithCompetingDoors" classname="com.usman.miqaat.ui.GalleryDoorPriorityTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.usman.miqaat.ui.AuditLayoutRegressionTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:22:46.593Z" hostname="runnervm3lb7s" time="40.206">
+  <properties/>
+  <testcase name="adhkarMeaningAndNavigationStayReachableInBothLanguagesAtLargeText" classname="com.usman.miqaat.ui.AuditLayoutRegressionTest" time="6.131"/>
+  <testcase name="shortLandscapeSettingsShowsSelectedCategoryControlsWithoutReadinessBlocking" classname="com.usman.miqaat.ui.AuditLayoutRegressionTest" time="1.964"/>
+  <testcase name="shortLandscapeNewThemeHomesShowEveryPrayerWithoutScrollingInBothLanguages" classname="com.usman.miqaat.ui.AuditLayoutRegressionTest" time="5.001"/>
+  <testcase name="tabletPortraitLessonsKeepAllEightPostureCuesReachableAtLargeText" classname="com.usman.miqaat.ui.AuditLayoutRegressionTest" time="11.705"/>
+  <testcase name="twoHundredPercentFlowHeaderDoesNotOverlapAndTitleIsScrollable" classname="com.usman.miqaat.ui.AuditLayoutRegressionTest" time="4.582"/>
+  <testcase name="activeHadithStepStaysVisibleOnPhoneAtTwoHundredPercent" classname="com.usman.miqaat.ui.AuditLayoutRegressionTest" time="1.422"/>
+  <testcase name="allEightPosturesHaveDistinctArtworkWithoutLabels" classname="com.usman.miqaat.ui.AuditLayoutRegressionTest" time="2.231"/>
+  <testcase name="newThemeRtlTabletBoardsKeepHeroTimeAndPrayersInsideViewport" classname="com.usman.miqaat.ui.AuditLayoutRegressionTest" time="3.833"/>
+  <testcase name="qiblaInstructionsRemainReachableAtTwoHundredPercent" classname="com.usman.miqaat.ui.AuditLayoutRegressionTest" time="3.336"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+]]></system-err>
+</testsuite>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.usman.miqaat.ui.GalleryTabletLandscapeTest" tests="23" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:31:03.624Z" hostname="runnervm3lb7s" time="48.648">
+  <properties/>
+  <testcase name="overflow_utility_door_remains_actionable" classname="com.usman.miqaat.ui.GalleryTabletLandscapeTest" time="1.709"/>
+  <testcase name="capture_en_24h" classname="com.usman.miqaat.ui.GalleryTabletLandscapeTest" time="1.654"/>
+  <testcase name="hijri_line_hidden_only_when_user_turns_it_off" classname="com.usman.miqaat.ui.GalleryTabletLandscapeTest" time="0.023"/>
+  <testcase name="current_and_next_markers_are_independent" classname="com.usman.miqaat.ui.GalleryTabletLandscapeTest" time="0.02"/>
+  <testcase name="capture_ur_12h" classname="com.usman.miqaat.ui.GalleryTabletLandscapeTest" time="1.605"/>
+  <testcase name="ramadan_progress_is_present_and_fits" classname="com.usman.miqaat.ui.GalleryTabletLandscapeTest" time="1.587"/>
+  <testcase name="card_info_opens_a_real_details_dialog" classname="com.usman.miqaat.ui.GalleryTabletLandscapeTest" time="1.628"/>
+  <testcase name="overnight_fajr_uses_tomorrows_clock_and_end_time" classname="com.usman.miqaat.ui.GalleryTabletLandscapeTest" time="0.02"/>
+  <testcase name="small_tablet_long_dates_and_rtl_order_fit" classname="com.usman.miqaat.ui.GalleryTabletLandscapeTest" time="0.908"/>
+  <testcase name="grid_is_three_by_two_in_urdu_rtl" classname="com.usman.miqaat.ui.GalleryTabletLandscapeTest" time="1.597"/>
+  <testcase name="grid_is_three_by_two_in_reading_order" classname="com.usman.miqaat.ui.GalleryTabletLandscapeTest" time="1.657"/>
+  <testcase name="hijri_adjustment_changes_the_displayed_day" classname="com.usman.miqaat.ui.GalleryTabletLandscapeTest" time="0.035"/>
+  <testcase name="midnight_rollover_keeps_next_fajr_consistent" classname="com.usman.miqaat.ui.GalleryTabletLandscapeTest" time="0.019"/>
+  <testcase name="capture_en_130pct" classname="com.usman.miqaat.ui.GalleryTabletLandscapeTest" time="1.325"/>
+  <testcase name="capture_en_200pct" classname="com.usman.miqaat.ui.GalleryTabletLandscapeTest" time="1.357"/>
+  <testcase name="capture_en_overnight" classname="com.usman.miqaat.ui.GalleryTabletLandscapeTest" time="1.564"/>
+  <testcase name="phone_tablet_orientation_language_and_scale_evidence" classname="com.usman.miqaat.ui.GalleryTabletLandscapeTest" time="29.191"/>
+  <testcase name="capture_en_12h_now_next" classname="com.usman.miqaat.ui.GalleryTabletLandscapeTest" time="1.605"/>
+  <testcase name="longest_hijri_month_is_not_truncated" classname="com.usman.miqaat.ui.GalleryTabletLandscapeTest" time="0.02"/>
+  <testcase name="compact_urdu_ramadan_evening_keeps_context_without_overlap" classname="com.usman.miqaat.ui.GalleryTabletLandscapeTest" time="0.856"/>
+  <testcase name="grid_rows_keep_prayer_order" classname="com.usman.miqaat.ui.GalleryTabletLandscapeTest" time="0.024"/>
+  <testcase name="hijri_line_is_complete_with_full_month_in_english" classname="com.usman.miqaat.ui.GalleryTabletLandscapeTest" time="0.021"/>
+  <testcase name="complete_hijri_date_fits_on_a_small_phone" classname="com.usman.miqaat.ui.GalleryTabletLandscapeTest" time="0.22"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+]]></system-err>
+</testsuite>

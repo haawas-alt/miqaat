@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.usman.miqaat.ui.FridayDevotionalModelTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:25:02.889Z" hostname="runnervm3lb7s" time="0.006">
+  <properties/>
+  <testcase name="noConfiguredJumuahMeansNoCountdown" classname="com.usman.miqaat.ui.FridayDevotionalModelTest" time="0.002"/>
+  <testcase name="statusAcrossFridayAndOtherDays" classname="com.usman.miqaat.ui.FridayDevotionalModelTest" time="0.0"/>
+  <testcase name="wordingIsLiveAndThemed" classname="com.usman.miqaat.ui.FridayDevotionalModelTest" time="0.002"/>
+  <testcase name="civilFridayFollowsTheAppTimezoneNotTheDevice" classname="com.usman.miqaat.ui.FridayDevotionalModelTest" time="0.001"/>
+  <testcase name="countdownTargetsCongregationTimeNotDhuhr" classname="com.usman.miqaat.ui.FridayDevotionalModelTest" time="0.0"/>
+  <testcase name="withoutIqamahTheLabelIsAzaanNotJumuahPrayer" classname="com.usman.miqaat.ui.FridayDevotionalModelTest" time="0.0"/>
+  <testcase name="ctaNeverSaysSoonOutsideNinetyMinutes" classname="com.usman.miqaat.ui.FridayDevotionalModelTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

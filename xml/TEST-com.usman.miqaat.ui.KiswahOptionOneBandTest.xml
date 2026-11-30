@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.usman.miqaat.ui.KiswahOptionOneBandTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:31:52.702Z" hostname="runnervm3lb7s" time="2.501">
+  <properties/>
+  <testcase name="approvedBorderKeepsEveryArabicLineInsideTheFrame" classname="com.usman.miqaat.ui.KiswahOptionOneBandTest" time="0.87"/>
+  <testcase name="fullHomeRetainsApprovedBorderAndPrayerTargets" classname="com.usman.miqaat.ui.KiswahOptionOneBandTest" time="1.631"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+]]></system-err>
+</testsuite>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.usman.miqaat.ZoneRefreshTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:16:31.545Z" hostname="runnervm3lb7s" time="0.021">
+  <properties/>
+  <testcase name="unresolvedZoneIsFlaggedForReviewUntilTheUserPicksOne" classname="com.usman.miqaat.ZoneRefreshTest" time="0.001"/>
+  <testcase name="savedBeijingLocationDoesNotAcquireSydneyClocksAfterFlight" classname="com.usman.miqaat.ZoneRefreshTest" time="0.012"/>
+  <testcase name="asksWhenNoPlausibleZoneIsKnown" classname="com.usman.miqaat.ZoneRefreshTest" time="0.001"/>
+  <testcase name="automaticZoneSwitchesToNearestKnownZoneWhenDeviceIsWrong" classname="com.usman.miqaat.ZoneRefreshTest" time="0.002"/>
+  <testcase name="oneHourBorderIsCaughtByTheNearestKnownPlace" classname="com.usman.miqaat.ZoneRefreshTest" time="0.001"/>
+  <testcase name="airportLocationCacheIsNotAcceptedAsCurrentAfterFlight" classname="com.usman.miqaat.ZoneRefreshTest" time="0.0"/>
+  <testcase name="smallMovesAreNotCountedAsMoves" classname="com.usman.miqaat.ZoneRefreshTest" time="0.003"/>
+  <testcase name="automaticZoneFollowsDeviceWhilePlausible" classname="com.usman.miqaat.ZoneRefreshTest" time="0.001"/>
+  <testcase name="manualZoneSurvivesRefresh" classname="com.usman.miqaat.ZoneRefreshTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

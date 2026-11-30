@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.usman.miqaat.ui.ApprovedHomeAcceptanceTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:16:38.005Z" hostname="runnervm3lb7s" time="37.803">
+  <properties/>
+  <testcase name="compactPhonesKeepHeroActionsAndPrayerRowsReachable" classname="com.usman.miqaat.ui.ApprovedHomeAcceptanceTest" time="7.027"/>
+  <testcase name="phonePortrait" classname="com.usman.miqaat.ui.ApprovedHomeAcceptanceTest" time="5.3"/>
+  <testcase name="preparationOpensTheMatchingExistingLesson" classname="com.usman.miqaat.ui.ApprovedHomeAcceptanceTest" time="0.034"/>
+  <testcase name="tabletLandscape" classname="com.usman.miqaat.ui.ApprovedHomeAcceptanceTest" time="13.463"/>
+  <testcase name="retainedDisplaySettingsFit" classname="com.usman.miqaat.ui.ApprovedHomeAcceptanceTest" time="1.835"/>
+  <testcase name="tabletPortrait" classname="com.usman.miqaat.ui.ApprovedHomeAcceptanceTest" time="10.143"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+]]></system-err>
+</testsuite>

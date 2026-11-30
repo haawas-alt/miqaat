@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.usman.miqaat.PrayerEngineTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:16:31.294Z" hostname="runnervm3lb7s" time="0.143">
+  <properties/>
+  <testcase name="relativeAndDurations" classname="com.usman.miqaat.PrayerEngineTest" time="0.05"/>
+  <testcase name="timetableReviewFlagsOnlyRealProblems" classname="com.usman.miqaat.PrayerEngineTest" time="0.047"/>
+  <testcase name="stateAfterWindowAndBeforeFajr" classname="com.usman.miqaat.PrayerEngineTest" time="0.006"/>
+  <testcase name="wallClockAcrossDst" classname="com.usman.miqaat.PrayerEngineTest" time="0.002"/>
+  <testcase name="endTimesAndMidnight" classname="com.usman.miqaat.PrayerEngineTest" time="0.004"/>
+  <testcase name="twelveHourSheetWithIqamah" classname="com.usman.miqaat.PrayerEngineTest" time="0.018"/>
+  <testcase name="overridesWinAndRoundTrip" classname="com.usman.miqaat.PrayerEngineTest" time="0.005"/>
+  <testcase name="travelDistance" classname="com.usman.miqaat.PrayerEngineTest" time="0.0"/>
+  <testcase name="timesAreInOrderAndPlausibleForSydney" classname="com.usman.miqaat.PrayerEngineTest" time="0.001"/>
+  <testcase name="timetableParserHandlesCommonSheets" classname="com.usman.miqaat.PrayerEngineTest" time="0.003"/>
+  <testcase name="fixedIqamahNeverBeforeAzaan" classname="com.usman.miqaat.PrayerEngineTest" time="0.001"/>
+  <testcase name="parserRejectsImpossibleClockValues" classname="com.usman.miqaat.PrayerEngineTest" time="0.002"/>
+  <testcase name="fridayUsesJumuahTime" classname="com.usman.miqaat.PrayerEngineTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

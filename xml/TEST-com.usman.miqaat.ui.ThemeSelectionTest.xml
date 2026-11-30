@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.usman.miqaat.ui.ThemeSelectionTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:38:35.711Z" hostname="runnervm3lb7s" time="1.271">
+  <properties/>
+  <testcase name="legacyAndUnknownStoredValuesFailSafely" classname="com.usman.miqaat.ui.ThemeSelectionTest" time="0.022"/>
+  <testcase name="pickerShowsFourThemesAndReportsSelection" classname="com.usman.miqaat.ui.ThemeSelectionTest" time="0.216"/>
+  <testcase name="sharedComponentsKeepTouchTargetsAndSemanticsInEveryTheme" classname="com.usman.miqaat.ui.ThemeSelectionTest" time="0.065"/>
+  <testcase name="phonePickerUsesPortraitPreviewsAndKeepsCardsSelectable" classname="com.usman.miqaat.ui.ThemeSelectionTest" time="0.869"/>
+  <testcase name="everyThemeProvidesItsOwnTokensToTheTree" classname="com.usman.miqaat.ui.ThemeSelectionTest" time="0.062"/>
+  <testcase name="selectionIsPersistedAndRestoredAcrossStoreInstances" classname="com.usman.miqaat.ui.ThemeSelectionTest" time="0.037"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+Invalid ID 0x00000000.
+]]></system-err>
+</testsuite>
