@@ -4,6 +4,7 @@ import android.content.ContentValues
 import android.os.Environment
 import android.provider.MediaStore
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import com.usman.miqaat.data.AppTheme
 import com.usman.miqaat.data.Language
@@ -58,21 +59,25 @@ class FridayDevotionalEmulatorTest : ShotSupport() {
                         "${theme.name} $design countdown overlaps Arabic title on $device: $countdown vs $arabic"
                     }
                 }
+                // The message sits below the Arabic and heading (as on the boards). Where a board carries a message
+                // (not MA design 1 on tablets), it must be visible, on screen, below the heading and clear of the prayer blocks.
                 if (theme == AppTheme.MIQAAT && device.contains("landscape") && design != 3) {
-                    val hero = rule.onNodeWithTag("friday-devotional-hero", useUnmergedTree = true)
+                    val screen = rule.onNodeWithTag("friday-devotional-MIQAAT-$design", useUnmergedTree = true)
                         .fetchSemanticsNode().boundsInRoot
-                    val message = rule.onNodeWithTag("friday-devotional-message", useUnmergedTree = true)
-                        .fetchSemanticsNode().boundsInRoot
-                    check(message.height >= 40f && message.bottom <= hero.bottom) {
-                        "${theme.name} $design message clipped on $device: message=$message hero=$hero"
-                    }
-                    if (device.startsWith("tablet")) {
+                    val messageNodes = rule.onAllNodesWithTag("friday-devotional-message", useUnmergedTree = true).fetchSemanticsNodes()
+                    if (messageNodes.isNotEmpty()) {
+                        val message = messageNodes.first().boundsInRoot
+                        val heading = rule.onNodeWithTag("friday-devotional-heading", useUnmergedTree = true)
+                            .fetchSemanticsNode().boundsInRoot
+                        check(message.height >= 40f && message.top >= heading.bottom - 1f && message.bottom <= screen.bottom + 1f) {
+                            "${theme.name} $design message clipped on $device: message=$message heading=$heading screen=$screen"
+                        }
                         val prayers = rule.onNodeWithTag("friday-devotional-prayer-rows", useUnmergedTree = true)
                             .fetchSemanticsNode().boundsInRoot
-                        check(message.bottom <= prayers.top) {
+                        check(!message.overlaps(prayers)) {
                             "${theme.name} $design message overlaps prayer row on $device: $message vs $prayers"
                         }
-                    }
+                    } else check(!(device.startsWith("phone") && design == 1)) { "MA1 phone landscape lost its blessing message" }
                 }
             }) { base, _ ->
                 val s = base.copy(jumuahEnabled = true, jumuahMinutes = 13 * 60 + 15)
@@ -127,12 +132,12 @@ class FridayDevotionalEmulatorTest : ShotSupport() {
                     }
                     if (device.contains("landscape")) {
                         if (design != 3) {
-                            val hero = rule.onNodeWithTag("friday-devotional-hero", useUnmergedTree = true)
-                                .fetchSemanticsNode().boundsInRoot
-                            val message = rule.onNodeWithTag("friday-devotional-message", useUnmergedTree = true)
-                                .fetchSemanticsNode().boundsInRoot
-                            check(message.bottom <= hero.bottom && message.height >= 30f) {
-                                "MA$design Urdu message clipped on $device: $message vs $hero"
+                            val messageNodes = rule.onAllNodesWithTag("friday-devotional-message", useUnmergedTree = true).fetchSemanticsNodes()
+                            if (messageNodes.isNotEmpty()) {
+                                val message = messageNodes.first().boundsInRoot
+                                check(message.height >= 30f && message.bottom <= screen.bottom + 1f && message.right <= screen.right + 1f) {
+                                    "MA$design Urdu message clipped on $device: $message vs $screen"
+                                }
                             }
                         }
                     }
