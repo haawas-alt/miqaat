@@ -397,7 +397,15 @@ private fun DevotionalLayer(
     val hasMsg = copy.message.isNotEmpty() || copy.kicker.isNotEmpty()
     val headH = frame.heading.h * (if (d3) (if (hasMsg) 1.5f else 2.4f) else 1f)
     val headR = frame.heading.copy(h = headH)
+    val msgY = frame.heading.y + headH + (frame.message.y - frame.heading.y - frame.heading.h).coerceAtLeast(0f)
     val headText = if (caps) copy.heading.uppercase(Locale.ENGLISH) else copy.heading
+    if (!wide) {
+        // Feathered reading band behind the heading and message on portrait screens, so text stays above 4.5:1 over bright art.
+        val top = headR.y - .012f
+        val bottom = (if (hasMsg || copy.cta) msgY + frame.message.h else headR.y + headR.h) + .012f
+        Box(Modifier.offset(0.dp, maxHeight * top).size(maxWidth, maxHeight * (bottom - top)).background(Brush.verticalGradient(
+            0f to Color.Transparent, .16f to pal.base.copy(alpha = .62f), .84f to pal.base.copy(alpha = .62f), 1f to Color.Transparent)))
+    }
     FitText(rg(headR).testTag("friday-devotional-heading"), frame.headingPx * k, pal.text,
         if (urdu) Nastaliq else if (caps) Cinzel else Cormorant, maxLines = if (d3 || d4) 3 else 2,
         weight = FontWeight.SemiBold, lineFactor = if (urdu) 1.65f else 1.2f,
@@ -405,7 +413,6 @@ private fun DevotionalLayer(
     if (ka) OrnamentDivider(Modifier.offset(maxWidth * (headR.x + headR.w * .30f), maxHeight * (headR.y + headR.h))
         .size(maxWidth * headR.w * .40f, maxHeight * .018f), pal.gold)
 
-    val msgY = frame.heading.y + headH + (frame.message.y - frame.heading.y - frame.heading.h).coerceAtLeast(0f)
     val msgR = frame.message.copy(y = msgY)
     if (copy.cta) {
         DevotionalCta(rg(msgR.copy(h = msgR.h * .86f)).testTag("friday-devotional-message"), pal, theme, cta, frame.messagePx * k)
