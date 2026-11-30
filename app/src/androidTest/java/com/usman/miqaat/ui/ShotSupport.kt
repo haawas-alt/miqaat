@@ -129,7 +129,7 @@ abstract class ShotSupport {
             }
         }
         errors += "$label: ${lastError?.javaClass?.simpleName}: ${lastError?.message?.take(200)}"
-        throw AssertionError("Capture failed: $label", lastError)
+        throw AssertionError("Capture failed: $label :: ${lastError?.stackTraceToString()?.take(1800)}", lastError)
     }
 
     protected fun flushErrors() {
