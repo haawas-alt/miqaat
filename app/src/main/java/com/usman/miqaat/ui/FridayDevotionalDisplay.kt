@@ -33,6 +33,10 @@ import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -40,6 +44,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -105,8 +110,16 @@ private fun calligraphyRes(text: String): Int? = when (ArabicMarks.replace(text,
 
 @Composable
 private fun CalligraphyArt(res: Int, text: String, tint: Color, modifier: Modifier) {
-    Image(painterResource(res), text, modifier.semantics { contentDescription = text },
-        contentScale = ContentScale.Fit, colorFilter = ColorFilter.tint(tint))
+    // The lettering is white-on-alpha; a vertical highlight-to-shade gold wash is drawn over it (SrcIn keeps only the strokes),
+    // like the gilded calligraphy on the boards.
+    val light = lerp(tint, Color.White, .38f)
+    val shade = lerp(tint, Color.Black, .22f)
+    Image(painterResource(res), text, modifier.semantics { contentDescription = text }
+        .graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen)
+        .drawWithContent {
+            drawContent()
+            drawRect(Brush.verticalGradient(0f to light, .5f to tint, 1f to shade), blendMode = BlendMode.SrcIn)
+        }, contentScale = ContentScale.Fit)
 }
 
 /** Artwork: clean, text-free layers; one portrait and one landscape master per design. */
@@ -482,9 +495,18 @@ private fun FitText(
 private fun DevotionalBrand(modifier: Modifier, pal: DevotionalPalette, px: Float, height: Dp) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         // The app's own mark (the pointed portal), tinted gold: the monochrome launcher drawable has 108dp padding around it.
-        Box(Modifier.size(height * .78f, height * .90f), contentAlignment = Alignment.Center) {
-            Image(painterResource(R.drawable.ic_launcher_monochrome), null, Modifier.requiredSize(height * 1.7f),
-                colorFilter = ColorFilter.tint(pal.gold))
+        Canvas(Modifier.size(height * .78f, height * .90f)) {
+            val w = size.width; val h = size.height; val st = 2.dp.toPx()
+            val portal = Path().apply {
+                moveTo(w * .06f, h); lineTo(w * .06f, h * .52f); lineTo(w * .50f, h * .06f); lineTo(w * .94f, h * .52f); lineTo(w * .94f, h)
+            }
+            drawPath(portal, pal.gold, style = Stroke(st, join = androidx.compose.ui.graphics.StrokeJoin.Round, cap = androidx.compose.ui.graphics.StrokeCap.Round))
+            val arch = Path().apply {
+                moveTo(w * .34f, h); lineTo(w * .34f, h * .66f)
+                quadraticBezierTo(w * .34f, h * .50f, w * .50f, h * .42f)
+                quadraticBezierTo(w * .66f, h * .50f, w * .66f, h * .66f); lineTo(w * .66f, h)
+            }
+            drawPath(arch, pal.gold, style = Stroke(st * .85f, join = androidx.compose.ui.graphics.StrokeJoin.Round, cap = androidx.compose.ui.graphics.StrokeCap.Round))
         }
         Spacer(Modifier.width(6.dp))
         Text("Miqaat", fontFamily = Cormorant, fontWeight = FontWeight.SemiBold, fontSize = (px * 1.1f).sp,
@@ -699,7 +721,7 @@ private fun DevotionalPrayerDisk(
 private fun DevotionalSolar(state: PrayerState, settings: AppSettings, pal: DevotionalPalette, px: Float, modifier: Modifier) {
     val urdu = L10n.isUrdu(settings)
     val shape = RoundedCornerShape(14.dp)
-    Column(modifier.clip(shape).background(Color.Black.copy(alpha = .30f))
+    Column(modifier.clip(shape).background(Color.Black.copy(alpha = .34f)).border(1.dp, pal.gold.copy(alpha = .55f), shape)
         .padding(horizontal = 8.dp, vertical = 4.dp),
         verticalArrangement = Arrangement.SpaceEvenly, horizontalAlignment = Alignment.CenterHorizontally) {
         val items = listOf(Prayer.SUNRISE to L10n.prayer(settings, Prayer.SUNRISE),
