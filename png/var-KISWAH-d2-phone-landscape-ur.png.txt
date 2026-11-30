@@ -1,0 +1,68 @@
+Printing with useUnmergedTree = 'true'
+Node #1544 at (l=0.0, t=0.0, r=1688.0, b=780.0)px
+ |-Node #1545 at (l=0.0, t=0.0, r=1688.0, b=780.0)px, Tag: 'friday-devotional-KISWAH-2'
+    |-Node #1547 at (l=0.0, t=0.0, r=1688.0, b=780.0)px, Tag: 'friday-devotional-art'
+    |-Node #1550 at (l=0.0, t=0.0, r=1688.0, b=780.0)px
+      Focused = 'false'
+      Actions = [OnClick, RequestFocus]
+      MergeDescendants = 'true'
+       |-Node #1553 at (l=397.0, t=31.0, r=493.0, b=127.0)px, Tag: 'friday-devotional-audio-settings'
+       | ContentDescription = '[ظہر کی اذان کی آواز چالو ہے۔ بند کرنے کے لیے دبائیں۔]'
+       | Role = 'Button'
+       | Focused = 'false'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |-Node #1556 at (l=509.0, t=31.0, r=913.0, b=127.0)px, Tag: 'friday-devotional-volume'
+       | ContentDescription = '[اذان کی آواز]'
+       | ProgressBarRangeInfo = 'ProgressBarRangeInfo(current=1.0, range=0.0..1.0, steps=0)'
+       | Actions = [SetProgress]
+       |-Node #1558 at (l=928.0, t=23.0, r=1620.0, b=148.0)px, Tag: 'friday-devotional-clock'
+       |  |-Node #1578 at (l=928.0, t=26.0, r=1620.0, b=145.0)px
+       |    Text = '[11:47 صبح]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #1559 at (l=844.0, t=148.0, r=1620.0, b=207.0)px, Tag: 'friday-devotional-date'
+       |  |-Node #1580 at (l=844.0, t=148.0, r=1620.0, b=207.0)px
+       |    Text = '[جمعہ، 30 اکتوبر  ·  ⁧19 جمادی الاول 1448⁩]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #1560 at (l=1013.0, t=215.0, r=1621.0, b=281.0)px, Tag: 'friday-devotional-jummah-countdown'
+       |  |-Node #1562 at (l=1212.0, t=223.0, r=1309.0, b=273.0)px
+       |  | Text = '[جمعہ میں]'
+       |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |-Node #1564 at (l=1349.0, t=225.0, r=1423.0, b=271.0)px
+       |    Text = '[1:43]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #1565 at (l=844.0, t=285.0, r=1620.0, b=445.0)px, Tag: 'friday-devotional-hero'
+       |-Node #1566 at (l=844.0, t=285.0, r=1620.0, b=445.0)px, Tag: 'friday-devotional-arabic'
+       | ContentDescription = '[سُورَةُ الْكَهْفِ]'
+       | Role = 'Image'
+       |-Node #1567 at (l=844.0, t=446.0, r=1620.0, b=541.0)px, Tag: 'friday-devotional-heading'
+       |  |-Node #1582 at (l=844.0, t=447.0, r=1620.0, b=540.0)px
+       |    Text = '[آج سورۃ الکہف کی تلاوت کریں]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #1569 at (l=59.0, t=445.0, r=355.0, b=741.0)px, Tag: 'friday-devotional-prayer-disk'
+       |  |-Node #1591 at (l=97.0, t=483.0, r=317.0, b=532.0)px
+       |  | Text = '[فجر]'
+       |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |-Node #1593 at (l=138.0, t=539.0, r=276.0, b=591.0)px
+       |  | Text = '[4:27 صبح]'
+       |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |-Node #1595 at (l=97.0, t=598.0, r=317.0, b=646.0)px
+       |  | Text = '[جمعہ]'
+       |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |-Node #1589 at (l=97.0, t=646.0, r=317.0, b=703.0)px, Tag: 'friday-devotional-next-time'
+       |     |-Node #1597 at (l=97.0, t=648.0, r=317.0, b=702.0)px
+       |       Text = '[1:15 دوپہر]'
+       |       Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #1570 at (l=456.0, t=515.0, r=777.0, b=726.0)px, Tag: 'friday-devotional-solar'
+          |-Node #1599 at (l=472.0, t=523.0, r=761.0, b=564.0)px
+          | Text = '[طلوعِ آفتاب]'
+          | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #1601 at (l=472.0, t=565.0, r=761.0, b=619.0)px
+          | Text = '[5:57 صبح]'
+          | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #1603 at (l=472.0, t=620.0, r=761.0, b=661.0)px
+          | Text = '[غروبِ آفتاب]'
+          | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #1605 at (l=472.0, t=663.0, r=761.0, b=717.0)px
+            Text = '[7:21 رات]'
+            Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]

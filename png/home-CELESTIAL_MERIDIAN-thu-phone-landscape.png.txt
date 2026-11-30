@@ -1,0 +1,293 @@
+Printing with useUnmergedTree = 'true'
+Node #5023 at (l=0.0, t=0.0, r=1688.0, b=780.0)px
+ |-Node #5024 at (l=0.0, t=0.0, r=1688.0, b=780.0)px, Tag: 'landscape-fit-board'
+    |-Node #5028 at (l=0.0, t=0.0, r=1688.0, b=780.0)px, Tag: 'landscape-timeline-art-scrim'
+    |-Node #5033 at (l=24.0, t=4.0, r=1664.0, b=576.0)px, Tag: 'landscape-home-reflow'
+    | IsTraversalGroup = 'true'
+    | VerticalScrollAxisRange = 'ScrollAxisRange(value=0.0, maxValue=12.0, reverseScrolling=false)'
+    | Actions = [ScrollBy, ScrollByOffset]
+    |  |-Node #5034 at (l=24.0, t=4.0, r=1664.0, b=108.0)px, Tag: 'landscape-compact-header'
+    |  |  |-Node #5075 at (l=24.0, t=4.0, r=383.0, b=108.0)px
+    |  |  | Role = 'Button'
+    |  |  | Focused = 'false'
+    |  |  | Actions = [OnClick, RequestFocus]
+    |  |  | MergeDescendants = 'true'
+    |  |  |  |-Node #5077 at (l=74.0, t=36.0, r=383.0, b=76.0)px, Tag: 'landscape-location'
+    |  |  |    Text = '[Mascot, NSW]'
+    |  |  |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |  |-Node #5096 at (l=402.0, t=38.0, r=604.0, b=74.0)px, Tag: 'landscape-date'
+    |  |  | Text = '[Thu 29 Oct 2026]'
+    |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |  |-Node #5098 at (l=651.0, t=38.0, r=963.0, b=74.0)px, Tag: 'landscape-hijri'
+    |  |  | Text = '[18 Jumādā al-Ūlā 1448 AH]'
+    |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |  |-Node #5083 at (l=1005.0, t=43.0, r=1052.0, b=69.0)px
+    |  |  | Text = '[NOW]'
+    |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |  |-Node #5084 at (l=1052.0, t=38.0, r=1184.0, b=74.0)px, Tag: 'landscape-live-clock'
+    |  |  | Text = '[ ⁨11:47 AM⁩]'
+    |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |  |-Node #5086 at (l=1220.0, t=8.0, r=1368.0, b=104.0)px
+    |  |  | ContentDescription = '[Learn Salah]'
+    |  |  | Role = 'Button'
+    |  |  | Focused = 'false'
+    |  |  | Actions = [OnClick, RequestFocus]
+    |  |  | MergeDescendants = 'true'
+    |  |  |  |-Node #5088 at (l=1241.0, t=65.0, r=1348.0, b=92.0)px
+    |  |  |    Text = '[Learn Salah]'
+    |  |  |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |  |-Node #5089 at (l=1368.0, t=8.0, r=1516.0, b=104.0)px
+    |  |  | ContentDescription = '[Monthly timetable]'
+    |  |  | Role = 'Button'
+    |  |  | Focused = 'false'
+    |  |  | Actions = [OnClick, RequestFocus]
+    |  |  | MergeDescendants = 'true'
+    |  |  |  |-Node #5091 at (l=1396.0, t=65.0, r=1488.0, b=92.0)px
+    |  |  |    Text = '[Timetable]'
+    |  |  |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |  |-Node #5092 at (l=1516.0, t=8.0, r=1664.0, b=104.0)px
+    |  |    ContentDescription = '[Settings]'
+    |  |    Role = 'Button'
+    |  |    Focused = 'false'
+    |  |    Actions = [OnClick, RequestFocus]
+    |  |    MergeDescendants = 'true'
+    |  |     |-Node #5094 at (l=1553.0, t=65.0, r=1628.0, b=92.0)px
+    |  |       Text = '[Settings]'
+    |  |       Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |-Node #5036 at (l=24.0, t=128.0, r=1026.0, b=568.0)px, Tag: 'home-prayers'
+    |  |  |-Node #5100 at (l=24.0, t=128.0, r=519.0, b=268.0)px, Tag: 'compact-prayer-FAJR'
+    |  |  | ContentDescription = '[Fajr, 4:28 AM, 7 h 18 min ago, passed, iqamah 4:48, ends 5:58]'
+    |  |  | Role = 'Button'
+    |  |  | Focused = 'false'
+    |  |  | Actions = [OnClick, RequestFocus, OnLongClick]
+    |  |  | MergeDescendants = 'true'
+    |  |  |  |-Node #5104 at (l=64.0, t=148.0, r=121.0, b=188.0)px, Tag: 'landscape-row-name-FAJR'
+    |  |  |  | Text = '[Fajr]'
+    |  |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |  |  |-Node #5105 at (l=64.0, t=188.0, r=123.0, b=248.0)px, Tag: 'landscape-row-arabic-FAJR'
+    |  |  |  | Text = '[الفجر]'
+    |  |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |  |  |-Node #5115 at (l=204.0, t=148.0, r=328.0, b=195.0)px, Tag: 'landscape-row-time-FAJR'
+    |  |  |  | Text = '[⁨4:28 AM⁩]'
+    |  |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |  |  |-Node #5117 at (l=204.0, t=195.0, r=405.0, b=215.0)px, Tag: 'landscape-row-detail-FAJR'
+    |  |  |  | Text = '[ends ⁨5:58 AM⁩ · Iqamah ⁨4:48 AM⁩]'
+    |  |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |  |  |-Node #5111 at (l=423.0, t=128.0, r=519.0, b=268.0)px, Tag: 'landscape-info-FAJR'
+    |  |  |    ContentDescription = '[Why this time?]'
+    |  |  |    Role = 'Button'
+    |  |  |    Focused = 'false'
+    |  |  |    Actions = [OnClick, RequestFocus]
+    |  |  |    MergeDescendants = 'true'
+    |  |  |     |-Node #5112 at (l=432.0, t=181.0, r=466.0, b=215.0)px
+    |  |  |       ContentDescription = '[Azaan enabled]'
+    |  |  |-Node #5119 at (l=531.0, t=128.0, r=1026.0, b=268.0)px, Tag: 'compact-prayer-SUNRISE'
+    |  |  | ContentDescription = '[Sunrise, 5:58 AM, 5 h 48 min ago]'
+    |  |  | Role = 'Button'
+    |  |  | Focused = 'false'
+    |  |  | Actions = [OnClick, RequestFocus, OnLongClick]
+    |  |  | MergeDescendants = 'true'
+    |  |  |  |-Node #5123 at (l=571.0, t=148.0, r=679.0, b=188.0)px, Tag: 'landscape-row-name-SUNRISE'
+    |  |  |  | Text = '[Sunrise]'
+    |  |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |  |  |-Node #5124 at (l=571.0, t=188.0, r=653.0, b=248.0)px, Tag: 'landscape-row-arabic-SUNRISE'
+    |  |  |  | Text = '[الشروق]'
+    |  |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |  |  |-Node #5133 at (l=711.0, t=148.0, r=835.0, b=195.0)px, Tag: 'landscape-row-time-SUNRISE'
+    |  |  |  | Text = '[⁨5:58 AM⁩]'
+    |  |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |  |  |-Node #5135 at (l=711.0, t=195.0, r=895.0, b=225.0)px, Tag: 'landscape-row-detail-SUNRISE'
+    |  |  |  | Text = '[ḍuḥā from ⁨6:13 AM⁩]'
+    |  |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |  |  |-Node #5130 at (l=930.0, t=128.0, r=1026.0, b=268.0)px, Tag: 'landscape-info-SUNRISE'
+    |  |  |    ContentDescription = '[Why this time?]'
+    |  |  |    Role = 'Button'
+    |  |  |    Focused = 'false'
+    |  |  |    Actions = [OnClick, RequestFocus]
+    |  |  |    MergeDescendants = 'true'
+    |  |  |-Node #5137 at (l=24.0, t=278.0, r=519.0, b=418.0)px, Tag: 'compact-prayer-DHUHR'
+    |  |  | ContentDescription = '[Dhuhr, 12:40 PM, in 53 min, next prayer, iqamah 12:50, ends 4:21]'
+    |  |  | Role = 'Button'
+    |  |  | Focused = 'false'
+    |  |  | Actions = [OnClick, RequestFocus, OnLongClick]
+    |  |  | MergeDescendants = 'true'
+    |  |  |  |-Node #5141 at (l=64.0, t=298.0, r=157.0, b=338.0)px, Tag: 'landscape-row-name-DHUHR'
+    |  |  |  | Text = '[Dhuhr]'
+    |  |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |  |  |-Node #5142 at (l=64.0, t=338.0, r=121.0, b=398.0)px, Tag: 'landscape-row-arabic-DHUHR'
+    |  |  |  | Text = '[الظهر]'
+    |  |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |  |  |-Node #5153 at (l=204.0, t=298.0, r=347.0, b=345.0)px, Tag: 'landscape-row-time-DHUHR'
+    |  |  |  | Text = '[⁨12:40 PM⁩]'
+    |  |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |  |  |-Node #5147 at (l=361.0, t=309.0, r=402.0, b=335.0)px, Tag: 'home-status-next'
+    |  |  |  | Text = '[NEXT]'
+    |  |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |  |  |-Node #5155 at (l=204.0, t=345.0, r=411.0, b=365.0)px, Tag: 'landscape-row-detail-DHUHR'
+    |  |  |  | Text = '[ends ⁨4:21 PM⁩ · Iqamah ⁨12:50 PM⁩]'
+    |  |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |  |  |-Node #5149 at (l=423.0, t=278.0, r=519.0, b=418.0)px, Tag: 'landscape-info-DHUHR'
+    |  |  |    ContentDescription = '[Why this time?]'
+    |  |  |    Role = 'Button'
+    |  |  |    Focused = 'false'
+    |  |  |    Actions = [OnClick, RequestFocus]
+    |  |  |    MergeDescendants = 'true'
+    |  |  |     |-Node #5150 at (l=432.0, t=331.0, r=466.0, b=365.0)px
+    |  |  |       ContentDescription = '[Azaan enabled]'
+    |  |  |-Node #5157 at (l=531.0, t=278.0, r=1026.0, b=418.0)px, Tag: 'compact-prayer-ASR'
+    |  |  | ContentDescription = '[Asr, 4:21 PM, in 4 h 34 min, iqamah 4:31, ends 7:20]'
+    |  |  | Role = 'Button'
+    |  |  | Focused = 'false'
+    |  |  | Actions = [OnClick, RequestFocus, OnLongClick]
+    |  |  | MergeDescendants = 'true'
+    |  |  |  |-Node #5161 at (l=571.0, t=298.0, r=620.0, b=338.0)px, Tag: 'landscape-row-name-ASR'
+    |  |  |  | Text = '[Asr]'
+    |  |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |  |  |-Node #5162 at (l=571.0, t=338.0, r=632.0, b=398.0)px, Tag: 'landscape-row-arabic-ASR'
+    |  |  |  | Text = '[العصر]'
+    |  |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |  |  |-Node #5172 at (l=711.0, t=298.0, r=832.0, b=345.0)px, Tag: 'landscape-row-time-ASR'
+    |  |  |  | Text = '[⁨4:21 PM⁩]'
+    |  |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |  |  |-Node #5174 at (l=711.0, t=345.0, r=910.0, b=365.0)px, Tag: 'landscape-row-detail-ASR'
+    |  |  |  | Text = '[ends ⁨7:20 PM⁩ · Iqamah ⁨4:31 PM⁩]'
+    |  |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |  |  |-Node #5168 at (l=930.0, t=278.0, r=1026.0, b=418.0)px, Tag: 'landscape-info-ASR'
+    |  |  |    ContentDescription = '[Why this time?]'
+    |  |  |    Role = 'Button'
+    |  |  |    Focused = 'false'
+    |  |  |    Actions = [OnClick, RequestFocus]
+    |  |  |    MergeDescendants = 'true'
+    |  |  |     |-Node #5169 at (l=939.0, t=331.0, r=973.0, b=365.0)px
+    |  |  |       ContentDescription = '[Azaan enabled]'
+    |  |  |-Node #5176 at (l=24.0, t=428.0, r=519.0, b=568.0)px, Tag: 'compact-prayer-MAGHRIB'
+    |  |  | ContentDescription = '[Maghrib, 7:20 PM, in 7 h 33 min, iqamah 7:28, ends 8:45]'
+    |  |  | Role = 'Button'
+    |  |  | Focused = 'false'
+    |  |  | Actions = [OnClick, RequestFocus, OnLongClick]
+    |  |  | MergeDescendants = 'true'
+    |  |  |  |-Node #5180 at (l=64.0, t=448.0, r=186.0, b=488.0)px, Tag: 'landscape-row-name-MAGHRIB'
+    |  |  |  | Text = '[Maghrib]'
+    |  |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |  |  |-Node #5181 at (l=64.0, t=488.0, r=138.0, b=548.0)px, Tag: 'landscape-row-arabic-MAGHRIB'
+    |  |  |  | Text = '[المغرب]'
+    |  |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |  |  |-Node #5191 at (l=204.0, t=448.0, r=325.0, b=495.0)px, Tag: 'landscape-row-time-MAGHRIB'
+    |  |  |  | Text = '[⁨7:20 PM⁩]'
+    |  |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |  |  |-Node #5193 at (l=204.0, t=495.0, r=403.0, b=515.0)px, Tag: 'landscape-row-detail-MAGHRIB'
+    |  |  |  | Text = '[ends ⁨8:45 PM⁩ · Iqamah ⁨7:28 PM⁩]'
+    |  |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |  |  |-Node #5187 at (l=423.0, t=428.0, r=519.0, b=568.0)px, Tag: 'landscape-info-MAGHRIB'
+    |  |  |    ContentDescription = '[Why this time?]'
+    |  |  |    Role = 'Button'
+    |  |  |    Focused = 'false'
+    |  |  |    Actions = [OnClick, RequestFocus]
+    |  |  |    MergeDescendants = 'true'
+    |  |  |     |-Node #5188 at (l=432.0, t=481.0, r=466.0, b=515.0)px
+    |  |  |       ContentDescription = '[Azaan enabled]'
+    |  |  |-Node #5195 at (l=531.0, t=428.0, r=1026.0, b=568.0)px, Tag: 'compact-prayer-ISHA'
+    |  |    ContentDescription = '[Isha, 8:45 PM, in 8 h 58 min, iqamah 9:00, ends 11:53]'
+    |  |    Role = 'Button'
+    |  |    Focused = 'false'
+    |  |    Actions = [OnClick, RequestFocus, OnLongClick]
+    |  |    MergeDescendants = 'true'
+    |  |     |-Node #5199 at (l=571.0, t=448.0, r=632.0, b=488.0)px, Tag: 'landscape-row-name-ISHA'
+    |  |     | Text = '[Isha]'
+    |  |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |     |-Node #5200 at (l=571.0, t=488.0, r=636.0, b=548.0)px, Tag: 'landscape-row-arabic-ISHA'
+    |  |     | Text = '[العشاء]'
+    |  |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |     |-Node #5210 at (l=711.0, t=448.0, r=832.0, b=495.0)px, Tag: 'landscape-row-time-ISHA'
+    |  |     | Text = '[⁨8:45 PM⁩]'
+    |  |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |     |-Node #5212 at (l=711.0, t=495.0, r=927.0, b=514.0)px, Tag: 'landscape-row-detail-ISHA'
+    |  |     | Text = '[Pref. end ⁨11:53 PM⁩ · Iqamah ⁨9:00 PM⁩]'
+    |  |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |  |     |-Node #5206 at (l=930.0, t=428.0, r=1026.0, b=568.0)px, Tag: 'landscape-info-ISHA'
+    |  |       ContentDescription = '[Why this time?]'
+    |  |       Role = 'Button'
+    |  |       Focused = 'false'
+    |  |       Actions = [OnClick, RequestFocus]
+    |  |       MergeDescendants = 'true'
+    |  |        |-Node #5207 at (l=939.0, t=481.0, r=973.0, b=515.0)px
+    |  |          ContentDescription = '[Azaan enabled]'
+    |  |-Node #5046 at (l=1050.0, t=128.0, r=1664.0, b=568.0)px, Tag: 'landscape-authored-hero'
+    |     |-Node #5217 at (l=1113.0, t=134.0, r=1601.0, b=166.0)px, Tag: 'landscape-hero-kicker'
+    |     | Text = '[NEXT PRAYER]'
+    |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |     |-Node #5220 at (l=1113.0, t=161.0, r=1601.0, b=280.0)px, Tag: 'landscape-hero-name'
+    |     | Text = '[الظهر]'
+    |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |     |-Node #5222 at (l=1307.0, t=276.0, r=1407.0, b=305.0)px, Tag: 'landscape-hero-english'
+    |     | Text = '[DHUHR]'
+    |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |     |-Node #5224 at (l=1113.0, t=297.0, r=1601.0, b=448.0)px, Tag: 'landscape-hero-clock'
+    |     | Text = '[⁨12:40 PM⁩]'
+    |     | Role = 'Button'
+    |     | Focused = 'false'
+    |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus]
+    |     | MergeDescendants = 'true'
+    |     |-Node #5227 at (l=1321.0, t=438.0, r=1429.0, b=466.0)px, Tag: 'landscape-hero-status'
+    |     | Text = '[In 53 min]'
+    |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |     |-Node #5228 at (l=1167.0, t=466.0, r=1547.0, b=562.0)px, Tag: 'landscape-hero-details'
+    |       Role = 'Button'
+    |       Focused = 'false'
+    |       Actions = [OnClick, RequestFocus]
+    |       MergeDescendants = 'true'
+    |        |-Node #5230 at (l=1203.0, t=494.0, r=1481.0, b=534.0)px
+    |          Text = '[View prayer details]'
+    |          Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |-Node #5047 at (l=24.0, t=576.0, r=1664.0, b=680.0)px, Tag: 'landscape-timeline-panel'
+    |  |-Node #5048 at (l=96.0, t=576.0, r=1392.0, b=680.0)px, Tag: 'approved-day-timeline'
+    |    Role = 'Button'
+    |    Focused = 'false'
+    |    Actions = [OnClick, RequestFocus]
+    |    MergeDescendants = 'true'
+    |     |-Node #5049 at (l=106.0, t=593.0, r=1382.0, b=627.0)px
+    |     | ContentDescription = '[Day line: ]'
+    |     |-Node #5051 at (l=106.0, t=627.0, r=318.0, b=663.0)px, Tag: 'approved-timeline-FAJR'
+    |     | Text = '[Fajr]'
+    |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |     |-Node #5052 at (l=318.0, t=627.0, r=530.0, b=663.0)px, Tag: 'approved-timeline-SUNRISE'
+    |     | Text = '[Sunrise]'
+    |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |     |-Node #5053 at (l=530.0, t=627.0, r=743.0, b=663.0)px, Tag: 'approved-timeline-DHUHR'
+    |     | Text = '[Dhuhr]'
+    |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |     |-Node #5054 at (l=743.0, t=627.0, r=956.0, b=663.0)px, Tag: 'approved-timeline-ASR'
+    |     | Text = '[Asr]'
+    |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |     |-Node #5055 at (l=956.0, t=627.0, r=1169.0, b=663.0)px, Tag: 'approved-timeline-MAGHRIB'
+    |     | Text = '[Maghrib]'
+    |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |     |-Node #5056 at (l=1169.0, t=627.0, r=1382.0, b=663.0)px, Tag: 'approved-timeline-ISHA'
+    |       Text = '[Isha]'
+    |       Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+    |-Node #5057 at (l=24.0, t=680.0, r=1576.0, b=776.0)px, Tag: 'landscape-context-actions'
+       |-Node #5058 at (l=24.0, t=680.0, r=395.0, b=776.0)px, Tag: 'landscape-door-0'
+       | Role = 'Button'
+       | Focused = 'false'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #5061 at (l=139.0, t=706.0, r=325.0, b=750.0)px
+       |    Text = '[Qibla ⁨277° W⁩]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #5062 at (l=419.0, t=680.0, r=774.0, b=776.0)px, Tag: 'landscape-door-1'
+       | Role = 'Button'
+       | Focused = 'false'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #5065 at (l=502.0, t=706.0, r=736.0, b=750.0)px
+       |    Text = '[Morning adhkār]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #5068 at (l=1014.0, t=680.0, r=1576.0, b=776.0)px, Tag: 'landscape-more-actions'
+         Role = 'Button'
+         Focused = 'false'
+         ContentDescription = '[Azaan may be late · fix]'
+         Actions = [OnClick, RequestFocus]
+         MergeDescendants = 'true'
+          |-Node #5071 at (l=1117.0, t=706.0, r=1487.0, b=750.0)px
+            Text = '[Alerts need attention · Fix]'
+            Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]

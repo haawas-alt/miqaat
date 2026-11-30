@@ -1,0 +1,76 @@
+Printing with useUnmergedTree = 'true'
+Node #2741 at (l=0.0, t=0.0, r=1688.0, b=780.0)px
+ |-Node #2742 at (l=0.0, t=0.0, r=1688.0, b=780.0)px, Tag: 'friday-devotional-CELESTIAL_MERIDIAN-3'
+    |-Node #2744 at (l=0.0, t=0.0, r=1688.0, b=780.0)px, Tag: 'friday-devotional-art'
+    |-Node #2747 at (l=0.0, t=0.0, r=1688.0, b=780.0)px
+      Focused = 'false'
+      Actions = [OnClick, RequestFocus]
+      MergeDescendants = 'true'
+       |-Node #2750 at (l=397.0, t=31.0, r=493.0, b=127.0)px, Tag: 'friday-devotional-audio-settings'
+       | ContentDescription = '[Azaan sound is on for Dhuhr. Tap to mute.]'
+       | Role = 'Button'
+       | Focused = 'false'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |-Node #2753 at (l=509.0, t=31.0, r=913.0, b=127.0)px, Tag: 'friday-devotional-volume'
+       | ContentDescription = '[Azaan volume]'
+       | ProgressBarRangeInfo = 'ProgressBarRangeInfo(current=1.0, range=0.0..1.0, steps=0)'
+       | Actions = [SetProgress]
+       |-Node #2755 at (l=928.0, t=23.0, r=1620.0, b=148.0)px, Tag: 'friday-devotional-clock'
+       |  |-Node #2776 at (l=928.0, t=26.0, r=1620.0, b=145.0)px
+       |    Text = '[11:47 AM]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #2756 at (l=844.0, t=148.0, r=1620.0, b=207.0)px, Tag: 'friday-devotional-date'
+       |  |-Node #2778 at (l=844.0, t=152.0, r=1620.0, b=203.0)px
+       |    Text = '[FRI, OCT 30  |  19 JUMĀDĀ AL-ŪLĀ 1448]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #2757 at (l=1013.0, t=215.0, r=1621.0, b=281.0)px, Tag: 'friday-devotional-jummah-countdown'
+       |  |-Node #2759 at (l=1138.0, t=223.0, r=1377.0, b=273.0)px
+       |  | Text = '[JUMU’AH IN]'
+       |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |-Node #2761 at (l=1417.0, t=225.0, r=1497.0, b=271.0)px
+       |    Text = '[1:43]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #2762 at (l=844.0, t=285.0, r=1620.0, b=445.0)px, Tag: 'friday-devotional-hero'
+       |-Node #2763 at (l=844.0, t=285.0, r=1620.0, b=445.0)px, Tag: 'friday-devotional-arabic'
+       |  |-Node #2781 at (l=844.0, t=285.0, r=1123.0, b=445.0)px
+       |  | ContentDescription = '[صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ]'
+       |  | Role = 'Image'
+       |  |-Node #2782 at (l=1123.0, t=285.0, r=1620.0, b=445.0)px
+       |    ContentDescription = '[محمد]'
+       |    Role = 'Image'
+       |-Node #2764 at (l=844.0, t=446.0, r=1620.0, b=589.0)px, Tag: 'friday-devotional-heading'
+       |  |-Node #2784 at (l=844.0, t=447.0, r=1620.0, b=589.0)px
+       |    Text = '[SEND SALAWAT ON THE PROPHET ﷺ]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #2765 at (l=844.0, t=589.0, r=1620.0, b=722.0)px, Tag: 'friday-devotional-message'
+       |  |-Node #2786 at (l=844.0, t=627.0, r=1620.0, b=685.0)px
+       |    Text = '[Increase your salawat on Friday.]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #2767 at (l=59.0, t=445.0, r=355.0, b=741.0)px, Tag: 'friday-devotional-prayer-disk'
+       |  |-Node #2795 at (l=97.0, t=483.0, r=317.0, b=532.0)px
+       |  | Text = '[FAJR]'
+       |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |-Node #2797 at (l=134.0, t=539.0, r=280.0, b=591.0)px
+       |  | Text = '[4:27 AM]'
+       |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |-Node #2799 at (l=97.0, t=599.0, r=317.0, b=645.0)px
+       |  | Text = '[JUMUʿAH]'
+       |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |-Node #2793 at (l=97.0, t=646.0, r=317.0, b=703.0)px, Tag: 'friday-devotional-next-time'
+       |     |-Node #2801 at (l=97.0, t=647.0, r=317.0, b=702.0)px
+       |       Text = '[1:15 PM]'
+       |       Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #2768 at (l=456.0, t=515.0, r=777.0, b=726.0)px, Tag: 'friday-devotional-solar'
+          |-Node #2803 at (l=472.0, t=523.0, r=761.0, b=564.0)px
+          | Text = '[SUNRISE]'
+          | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #2805 at (l=472.0, t=565.0, r=761.0, b=620.0)px
+          | Text = '[5:57 AM]'
+          | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #2807 at (l=472.0, t=620.0, r=761.0, b=661.0)px
+          | Text = '[SUNSET]'
+          | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #2809 at (l=472.0, t=662.0, r=761.0, b=717.0)px
+            Text = '[7:21 PM]'
+            Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]

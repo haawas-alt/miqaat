@@ -1,0 +1,328 @@
+Printing with useUnmergedTree = 'true'
+Node #4514 at (l=0.0, t=0.0, r=1600.0, b=2400.0)px
+ |-Node #4515 at (l=0.0, t=0.0, r=1600.0, b=2400.0)px, Tag: 'approved-home'
+    |-Node #4517 at (l=0.0, t=0.0, r=1600.0, b=2400.0)px, Tag: 'kiswah-tablet-art'
+    |-Node #4518 at (l=32.0, t=0.0, r=1568.0, b=2349.0)px, Tag: 'kiswah-tablet-approved'
+       |-Node #4521 at (l=32.0, t=6.0, r=1256.0, b=102.0)px
+       | ContentDescription = '[Location: ⁨Mascot, NSW⁩. Opens location settings]'
+       | Role = 'Button'
+       | Focused = 'false'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #4523 at (l=91.0, t=33.0, r=316.0, b=76.0)px
+       |    Text = '[Mascot, NSW]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #4524 at (l=1275.0, t=33.0, r=1433.0, b=76.0)px
+       | Text = '[11:47 AM]'
+       | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #4526 at (l=1472.0, t=6.0, r=1568.0, b=102.0)px
+       | Role = 'Button'
+       | Focused = 'false'
+       | ContentDescription = '[Settings]'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |-Node #4529 at (l=424.0, t=111.0, r=775.0, b=145.0)px
+       | Text = '[Thursday 29 October 2026]'
+       | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #4531 at (l=828.0, t=111.0, r=1176.0, b=145.0)px, Tag: 'approved-hijri'
+       | Text = '[18 Jumādā al-Ūlā 1448 AH]'
+       | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #4532 at (l=32.0, t=159.0, r=1568.0, b=373.0)px, Tag: 'kiswah-calligraphy-frame'
+       |  |-Node #4533 at (l=32.0, t=159.0, r=1568.0, b=373.0)px, Tag: 'kiswah-ornamental-border'
+       |  |-Node #4534 at (l=96.0, t=199.0, r=1504.0, b=333.0)px, Tag: 'kiswah-calligraphy-band'
+       |    Text = '[لَا إِلَٰهَ إِلَّا ٱللَّٰهُ مُحَمَّدٌ رَسُولُ ٱللَّٰهِ
+سُبْحَانَ ٱللَّٰهِ وَبِحَمْدِهِ   ✦   سُبْحَانَ ٱللَّٰهِ ٱلْعَظِيمِ]'
+       |    ContentDescription = '[لَا إِلَٰهَ إِلَّا ٱللَّٰهُ مُحَمَّدٌ رَسُولُ ٱللَّٰهِ   ✦   سُبْحَانَ ٱللَّٰهِ وَبِحَمْدِهِ   ✦   سُبْحَانَ ٱللَّٰهِ ٱلْعَظِيمِ]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #4536 at (l=32.0, t=395.0, r=1568.0, b=1047.0)px, Tag: 'home-hero'
+       | ContentDescription = '[NEXT PRAYER. Dhuhr, 12:40 PM, In 53 min]'
+       | [Heading]
+       | MergeDescendants = 'true'
+       |  |-Node #4537 at (l=686.0, t=399.0, r=914.0, b=431.0)px
+       |  | Text = '[NEXT PRAYER]'
+       |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |-Node #4538 at (l=671.0, t=431.0, r=930.0, b=604.0)px, Tag: 'approved-hero-arabic'
+       |  | Text = '[الظهر]'
+       |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |-Node #4539 at (l=723.0, t=604.0, r=878.0, b=647.0)px
+       |  | Text = '[DHUHR]'
+       |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |-Node #4541 at (l=512.0, t=647.0, r=1026.0, b=887.0)px, Tag: 'approved-hero-clock'
+       |  | Text = '[12:40]'
+       |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |-Node #4542 at (l=1026.0, t=746.0, r=1089.0, b=788.0)px
+       |  | Text = '[ PM]'
+       |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |-Node #4545 at (l=745.0, t=887.0, r=882.0, b=922.0)px, Tag: 'kiswah-tablet-status'
+       |  | Text = '[In 53 min]'
+       |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |-Node #4547 at (l=592.0, t=948.0, r=1008.0, b=1044.0)px
+       |    Role = 'Button'
+       |    Focused = 'false'
+       |    Actions = [OnClick, RequestFocus]
+       |    MergeDescendants = 'true'
+       |     |-Node #4548 at (l=629.0, t=977.0, r=924.0, b=1015.0)px
+       |       Text = '[View prayer details]'
+       |       Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #4590 at (l=32.0, t=1047.0, r=1568.0, b=1895.0)px, Tag: 'home-prayers'
+       |  |-Node #4591 at (l=32.0, t=1047.0, r=1568.0, b=1189.0)px, Tag: 'approved-row-FAJR'
+       |  | ContentDescription = '[Fajr, 4:28 AM, 7 h 18 min ago, passed, iqamah 4:48, ends 5:58]'
+       |  | Role = 'Button'
+       |  | Focused = 'false'
+       |  | Actions = [OnClick, RequestFocus, OnLongClick]
+       |  | MergeDescendants = 'true'
+       |  |  |-Node #4594 at (l=77.0, t=1072.0, r=145.0, b=1115.0)px, Tag: 'gallery-fit-label-FAJR'
+       |  |  | Text = '[Fajr]'
+       |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |  |-Node #4595 at (l=77.0, t=1115.0, r=130.0, b=1165.0)px, Tag: 'gallery-fit-arabic-FAJR'
+       |  |  | Text = '[الفجر]'
+       |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |  |-Node #4599 at (l=488.0, t=1075.0, r=583.0, b=1132.0)px, Tag: 'gallery-fit-clock-FAJR'
+       |  |  | Text = '[4:28]'
+       |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |  |-Node #4600 at (l=583.0, t=1086.0, r=640.0, b=1121.0)px
+       |  |  | Text = '[ AM]'
+       |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |  |-Node #4601 at (l=488.0, t=1132.0, r=863.0, b=1162.0)px, Tag: 'gallery-fit-detail-FAJR'
+       |  |  | Text = '[ends ⁨5:58 AM⁩ · Iqamah ⁨4:48 AM⁩]'
+       |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |  |-Node #4602 at (l=1382.0, t=1070.0, r=1427.0, b=1166.0)px
+       |  |  | ContentDescription = '[Azaan enabled]'
+       |  |  |-Node #4604 at (l=1427.0, t=1070.0, r=1523.0, b=1166.0)px, Tag: 'approved-info-FAJR'
+       |  |    Role = 'Button'
+       |  |    Focused = 'false'
+       |  |    ContentDescription = '[Why this time?]'
+       |  |    Actions = [OnClick, RequestFocus]
+       |  |    MergeDescendants = 'true'
+       |  |-Node #4606 at (l=32.0, t=1189.0, r=1568.0, b=1331.0)px, Tag: 'approved-row-SUNRISE'
+       |  | ContentDescription = '[Sunrise, 5:58 AM, 5 h 48 min ago]'
+       |  | Role = 'Button'
+       |  | Focused = 'false'
+       |  | Actions = [OnClick, RequestFocus, OnLongClick]
+       |  | MergeDescendants = 'true'
+       |  |  |-Node #4609 at (l=77.0, t=1214.0, r=207.0, b=1257.0)px, Tag: 'gallery-fit-label-SUNRISE'
+       |  |  | Text = '[Sunrise]'
+       |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |  |-Node #4610 at (l=77.0, t=1257.0, r=153.0, b=1307.0)px, Tag: 'gallery-fit-arabic-SUNRISE'
+       |  |  | Text = '[الشروق]'
+       |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |  |-Node #4614 at (l=488.0, t=1217.0, r=583.0, b=1274.0)px, Tag: 'gallery-fit-clock-SUNRISE'
+       |  |  | Text = '[5:58]'
+       |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |  |-Node #4615 at (l=583.0, t=1228.0, r=640.0, b=1263.0)px
+       |  |  | Text = '[ AM]'
+       |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |  |-Node #4616 at (l=488.0, t=1274.0, r=719.0, b=1304.0)px, Tag: 'gallery-fit-detail-SUNRISE'
+       |  |  | Text = '[ḍuḥā from ⁨6:13 AM⁩]'
+       |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |  |-Node #4617 at (l=1427.0, t=1212.0, r=1523.0, b=1308.0)px, Tag: 'approved-info-SUNRISE'
+       |  |    Role = 'Button'
+       |  |    Focused = 'false'
+       |  |    ContentDescription = '[Why this time?]'
+       |  |    Actions = [OnClick, RequestFocus]
+       |  |    MergeDescendants = 'true'
+       |  |-Node #4619 at (l=32.0, t=1331.0, r=1568.0, b=1472.0)px, Tag: 'approved-row-DHUHR'
+       |  | ContentDescription = '[Dhuhr, 12:40 PM, in 53 min, next prayer, iqamah 12:50, ends 4:21]'
+       |  | Role = 'Button'
+       |  | Focused = 'false'
+       |  | Actions = [OnClick, RequestFocus, OnLongClick]
+       |  | MergeDescendants = 'true'
+       |  |  |-Node #4622 at (l=77.0, t=1355.0, r=189.0, b=1398.0)px, Tag: 'gallery-fit-label-DHUHR'
+       |  |  | Text = '[Dhuhr]'
+       |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |  |-Node #4623 at (l=77.0, t=1398.0, r=151.0, b=1448.0)px, Tag: 'gallery-fit-arabic-DHUHR'
+       |  |  | Text = '[الظهر]'
+       |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |  |-Node #4627 at (l=488.0, t=1358.0, r=610.0, b=1415.0)px, Tag: 'gallery-fit-clock-DHUHR'
+       |  |  | Text = '[12:40]'
+       |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |  |-Node #4628 at (l=610.0, t=1369.0, r=664.0, b=1404.0)px
+       |  |  | Text = '[ PM]'
+       |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |  |-Node #4629 at (l=672.0, t=1369.0, r=756.0, b=1404.0)px, Tag: 'home-status-next'
+       |  |  | Text = '[NEXT]'
+       |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |  |-Node #4630 at (l=488.0, t=1415.0, r=871.0, b=1445.0)px, Tag: 'gallery-fit-detail-DHUHR'
+       |  |  | Text = '[ends ⁨4:21 PM⁩ · Iqamah ⁨12:50 PM⁩]'
+       |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |  |-Node #4631 at (l=1382.0, t=1354.0, r=1427.0, b=1450.0)px
+       |  |  | ContentDescription = '[Azaan enabled]'
+       |  |  |-Node #4633 at (l=1427.0, t=1354.0, r=1523.0, b=1450.0)px, Tag: 'approved-info-DHUHR'
+       |  |    Role = 'Button'
+       |  |    Focused = 'false'
+       |  |    ContentDescription = '[Why this time?]'
+       |  |    Actions = [OnClick, RequestFocus]
+       |  |    MergeDescendants = 'true'
+       |  |-Node #4635 at (l=32.0, t=1472.0, r=1568.0, b=1613.0)px, Tag: 'approved-row-ASR'
+       |  | ContentDescription = '[Asr, 4:21 PM, in 4 h 34 min, iqamah 4:31, ends 7:20]'
+       |  | Role = 'Button'
+       |  | Focused = 'false'
+       |  | Actions = [OnClick, RequestFocus, OnLongClick]
+       |  | MergeDescendants = 'true'
+       |  |  |-Node #4638 at (l=77.0, t=1496.0, r=135.0, b=1539.0)px, Tag: 'gallery-fit-label-ASR'
+       |  |  | Text = '[Asr]'
+       |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |  |-Node #4639 at (l=77.0, t=1539.0, r=150.0, b=1589.0)px, Tag: 'gallery-fit-arabic-ASR'
+       |  |  | Text = '[العصر]'
+       |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |  |-Node #4643 at (l=488.0, t=1499.0, r=583.0, b=1556.0)px, Tag: 'gallery-fit-clock-ASR'
+       |  |  | Text = '[4:21]'
+       |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |  |-Node #4644 at (l=583.0, t=1510.0, r=637.0, b=1545.0)px
+       |  |  | Text = '[ PM]'
+       |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |  |-Node #4645 at (l=488.0, t=1556.0, r=857.0, b=1586.0)px, Tag: 'gallery-fit-detail-ASR'
+       |  |  | Text = '[ends ⁨7:20 PM⁩ · Iqamah ⁨4:31 PM⁩]'
+       |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |  |-Node #4646 at (l=1382.0, t=1495.0, r=1427.0, b=1591.0)px
+       |  |  | ContentDescription = '[Azaan enabled]'
+       |  |  |-Node #4648 at (l=1427.0, t=1495.0, r=1523.0, b=1591.0)px, Tag: 'approved-info-ASR'
+       |  |    Role = 'Button'
+       |  |    Focused = 'false'
+       |  |    ContentDescription = '[Why this time?]'
+       |  |    Actions = [OnClick, RequestFocus]
+       |  |    MergeDescendants = 'true'
+       |  |-Node #4650 at (l=32.0, t=1613.0, r=1568.0, b=1754.0)px, Tag: 'approved-row-MAGHRIB'
+       |  | ContentDescription = '[Maghrib, 7:20 PM, in 7 h 33 min, iqamah 7:28, ends 8:45]'
+       |  | Role = 'Button'
+       |  | Focused = 'false'
+       |  | Actions = [OnClick, RequestFocus, OnLongClick]
+       |  | MergeDescendants = 'true'
+       |  |  |-Node #4653 at (l=77.0, t=1637.0, r=224.0, b=1680.0)px, Tag: 'gallery-fit-label-MAGHRIB'
+       |  |  | Text = '[Maghrib]'
+       |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |  |-Node #4654 at (l=77.0, t=1680.0, r=160.0, b=1730.0)px, Tag: 'gallery-fit-arabic-MAGHRIB'
+       |  |  | Text = '[المغرب]'
+       |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |  |-Node #4658 at (l=488.0, t=1640.0, r=583.0, b=1697.0)px, Tag: 'gallery-fit-clock-MAGHRIB'
+       |  |  | Text = '[7:20]'
+       |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |  |-Node #4659 at (l=583.0, t=1651.0, r=637.0, b=1686.0)px
+       |  |  | Text = '[ PM]'
+       |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |  |-Node #4660 at (l=488.0, t=1697.0, r=857.0, b=1727.0)px, Tag: 'gallery-fit-detail-MAGHRIB'
+       |  |  | Text = '[ends ⁨8:45 PM⁩ · Iqamah ⁨7:28 PM⁩]'
+       |  |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |  |-Node #4661 at (l=1382.0, t=1636.0, r=1427.0, b=1732.0)px
+       |  |  | ContentDescription = '[Azaan enabled]'
+       |  |  |-Node #4663 at (l=1427.0, t=1636.0, r=1523.0, b=1732.0)px, Tag: 'approved-info-MAGHRIB'
+       |  |    Role = 'Button'
+       |  |    Focused = 'false'
+       |  |    ContentDescription = '[Why this time?]'
+       |  |    Actions = [OnClick, RequestFocus]
+       |  |    MergeDescendants = 'true'
+       |  |-Node #4665 at (l=32.0, t=1754.0, r=1568.0, b=1895.0)px, Tag: 'approved-row-ISHA'
+       |    ContentDescription = '[Isha, 8:45 PM, in 8 h 58 min, iqamah 9:00, ends 11:53]'
+       |    Role = 'Button'
+       |    Focused = 'false'
+       |    Actions = [OnClick, RequestFocus, OnLongClick]
+       |    MergeDescendants = 'true'
+       |     |-Node #4668 at (l=77.0, t=1778.0, r=149.0, b=1821.0)px, Tag: 'gallery-fit-label-ISHA'
+       |     | Text = '[Isha]'
+       |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |     |-Node #4669 at (l=77.0, t=1821.0, r=153.0, b=1871.0)px, Tag: 'gallery-fit-arabic-ISHA'
+       |     | Text = '[العشاء]'
+       |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |     |-Node #4673 at (l=488.0, t=1781.0, r=583.0, b=1838.0)px, Tag: 'gallery-fit-clock-ISHA'
+       |     | Text = '[8:45]'
+       |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |     |-Node #4674 at (l=583.0, t=1792.0, r=637.0, b=1827.0)px
+       |     | Text = '[ PM]'
+       |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |     |-Node #4675 at (l=488.0, t=1838.0, r=871.0, b=1868.0)px, Tag: 'gallery-fit-detail-ISHA'
+       |     | Text = '[ends ⁨11:53 PM⁩ · Iqamah ⁨9:00 PM⁩]'
+       |     | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |     |-Node #4676 at (l=1382.0, t=1777.0, r=1427.0, b=1873.0)px
+       |     | ContentDescription = '[Azaan enabled]'
+       |     |-Node #4678 at (l=1427.0, t=1777.0, r=1523.0, b=1873.0)px, Tag: 'approved-info-ISHA'
+       |       Role = 'Button'
+       |       Focused = 'false'
+       |       ContentDescription = '[Why this time?]'
+       |       Actions = [OnClick, RequestFocus]
+       |       MergeDescendants = 'true'
+       |-Node #4551 at (l=32.0, t=1895.0, r=1568.0, b=2074.0)px, Tag: 'approved-day-timeline'
+       | Role = 'Button'
+       | Focused = 'false'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |  |-Node #4552 at (l=42.0, t=1952.0, r=1558.0, b=1983.0)px
+       |  | ContentDescription = '[Day line: ]'
+       |  |-Node #4554 at (l=42.0, t=1983.0, r=294.0, b=2017.0)px, Tag: 'approved-timeline-FAJR'
+       |  | Text = '[Fajr]'
+       |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |-Node #4555 at (l=294.0, t=1983.0, r=546.0, b=2017.0)px, Tag: 'approved-timeline-SUNRISE'
+       |  | Text = '[Sunrise]'
+       |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |-Node #4556 at (l=546.0, t=1983.0, r=799.0, b=2017.0)px, Tag: 'approved-timeline-DHUHR'
+       |  | Text = '[Dhuhr]'
+       |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |-Node #4557 at (l=799.0, t=1983.0, r=1052.0, b=2017.0)px, Tag: 'approved-timeline-ASR'
+       |  | Text = '[Asr]'
+       |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |-Node #4558 at (l=1052.0, t=1983.0, r=1305.0, b=2017.0)px, Tag: 'approved-timeline-MAGHRIB'
+       |  | Text = '[Maghrib]'
+       |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |  |-Node #4559 at (l=1305.0, t=1983.0, r=1558.0, b=2017.0)px, Tag: 'approved-timeline-ISHA'
+       |    Text = '[Isha]'
+       |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+       |-Node #4561 at (l=32.0, t=2109.0, r=1472.0, b=2135.0)px
+       | Text = '[Azaan may be late · fix]'
+       | Role = 'Button'
+       | Focused = 'false'
+       | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |-Node #4563 at (l=1472.0, t=2074.0, r=1568.0, b=2170.0)px
+       | Role = 'Button'
+       | Focused = 'false'
+       | ContentDescription = '[More actions]'
+       | Actions = [OnClick, RequestFocus]
+       | MergeDescendants = 'true'
+       |-Node #4565 at (l=32.0, t=2170.0, r=1568.0, b=2349.0)px, Tag: 'gallery-phone-footer'
+          |-Node #4566 at (l=32.0, t=2194.0, r=416.0, b=2325.0)px
+          | ContentDescription = '[Qibla]'
+          | Role = 'Button'
+          | Focused = 'false'
+          | Actions = [OnClick, RequestFocus]
+          | MergeDescendants = 'true'
+          |  |-Node #4569 at (l=230.0, t=2221.0, r=326.0, b=2266.0)px
+          |  | Text = '[Qibla]'
+          |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |  |-Node #4570 at (l=230.0, t=2266.0, r=319.0, b=2298.0)px
+          |    Text = '[⁨277° W⁩]'
+          |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #4572 at (l=417.0, t=2194.0, r=800.0, b=2325.0)px
+          | ContentDescription = '[Adhkar]'
+          | Role = 'Button'
+          | Focused = 'false'
+          | Actions = [OnClick, RequestFocus]
+          | MergeDescendants = 'true'
+          |  |-Node #4575 at (l=595.0, t=2221.0, r=730.0, b=2266.0)px
+          |  | Text = '[Adhkar]'
+          |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |  |-Node #4576 at (l=595.0, t=2266.0, r=702.0, b=2298.0)px
+          |    Text = '[Morning]'
+          |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #4578 at (l=801.0, t=2194.0, r=1184.0, b=2325.0)px
+          | ContentDescription = '[Learn Salah]'
+          | Role = 'Button'
+          | Focused = 'false'
+          | Actions = [OnClick, RequestFocus]
+          | MergeDescendants = 'true'
+          |  |-Node #4581 at (l=993.0, t=2221.0, r=1101.0, b=2266.0)px
+          |  | Text = '[Learn]'
+          |  | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |  |-Node #4582 at (l=993.0, t=2266.0, r=1062.0, b=2298.0)px
+          |    Text = '[Salah]'
+          |    Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+          |-Node #4584 at (l=1185.0, t=2194.0, r=1568.0, b=2325.0)px
+            ContentDescription = '[Monthly timetable]'
+            Role = 'Button'
+            Focused = 'false'
+            Actions = [OnClick, RequestFocus]
+            MergeDescendants = 'true'
+             |-Node #4587 at (l=1341.0, t=2221.0, r=1521.0, b=2266.0)px
+             | Text = '[Timetable]'
+             | Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
+             |-Node #4588 at (l=1341.0, t=2266.0, r=1446.0, b=2298.0)px
+               Text = '[Monthly]'
+               Actions = [SetTextSubstitution, ShowTextSubstitution, ClearTextSubstitution, GetTextLayoutResult]
